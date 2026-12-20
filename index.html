@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src blob: data:; media-src blob:;style-src 'unsafe-inline';script-src 'unsafe-inline'; connect-src 'none';base-uri 'none'">
+<title>Cóndor · Personajes y animación</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#edece1;--sub:#acb8b3;--gold:#f7c85f;--faint:#73827d;--ground:#101713;--layer:#1a231f;--hair:#38453f;--teal:#97d9b9;--cond:"Bahnschrift Condensed","Franklin Gothic Demi Cond","Arial Narrow",Impact,sans-serif;--small:"Cascadia Mono",Consolas,monospace;--text:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:var(--ground);font:16px/1.46 var(--text);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:650;line-height:1.08;text-wrap:balance}h1{font-size:clamp(32px,3.25vw,55px);letter-spacing:-.04em}h2{font-size:clamp(23px,2vw,34px);letter-spacing:-.026em}h3{font-size:19px}a{color:var(--gold);text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,a{touch-action:manipulation}button{cursor:pointer;background:transparent;border:0;padding:0}button:hover,a:hover{color:var(--gold)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.32;cursor:default}button[aria-pressed=true],.choice .sel{color:var(--ground);background:var(--gold);font-weight:700}button:active{transform:translateY(1px)}
+::selection{color:#132017;background:var(--gold)}img{display:block;width:100%;height:100%;object-fit:contain}svg{vertical-align:middle}
+.wrap{width:min(92.5%,1660px);margin:auto}
+header{background:#0b110eea;border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.top{display:flex;align-items:center;gap:3.3vw;min-height:74px}
+.logo{display:flex;align-items:center;gap:11px;font:800 24px var(--cond);letter-spacing:2px;text-decoration:none;color:var(--paper)}
+.logo svg{width:46px;height:39px;fill:var(--gold)}
+nav{display:flex;gap:clamp(20px,2.1vw,40px);align-self:stretch}nav a{display:flex;align-items:center;white-space:nowrap;text-decoration:none;color:#ccd4cf;font-weight:580;position:relative;font-size:15px;padding:0 1px}nav a[aria-current]{color:var(--gold)}nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold)}
+.mini,.k,.idx,.flag,.dur,.key{font:600 12px/1.4 var(--small);text-transform:uppercase;letter-spacing:.087em}.mini{color:var(--sub)}.k{color:var(--gold)}.flag{display:flex;align-items:center;gap:8px;color:var(--teal);margin-left:auto;white-space:nowrap}.flag:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+main{min-height:76vh}
+.view{display:none;padding:36px 0 44px}.view.live{display:block;animation:open .25s ease-out both}@keyframes open{from{opacity:.12;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:23px}
+.bar .k{margin-bottom:6px}.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.choice{display:flex;gap:2px;flex-wrap:wrap}.choice button,.but{font-size:14px;font-weight:590;min-height:41px;padding:8px 17px;background:#25322b;border:1px solid transparent;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}.choice button:hover:not([aria-pressed=true]),.but:hover{border-color:#849587}.but.line{background:transparent;border-color:var(--hair)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(296px,25%);gap:24px;align-items:start}
+.screen{aspect-ratio:16/9;position:relative;background:#050704;overflow:hidden}video{height:100%;width:100%;display:block;object-fit:contain;background:black}
+#bigplay{position:absolute;inset:0;display:grid;place-content:center;background:linear-gradient(0deg,#0003 0,transparent 50%);border:0}#bigplay span{display:grid;place-content:center;width:78px;height:78px;background:var(--gold);color:var(--ground);border-radius:50%;box-shadow:0 1px 18px #0004;transition:transform .18s}#bigplay:hover span{transform:scale(1.09)}#bigplay[hidden],[hidden]{display:none!important}
+aside{display:flex;flex-direction:column;gap:14px;min-height:0}
+.controls{display:flex;align-items:center;justify-content:space-between;background:var(--layer);padding:9px 12px;gap:8px}.controls div{display:flex;align-items:center;gap:5px}.controls button{font:650 13px var(--small);padding:6px 10px;border-radius:2px}.controls output{padding:5px 9px;font:14px var(--small);color:var(--paper)}
+.desc,.hint{font-size:15px;color:var(--sub);max-width:83ch;line-height:1.46}.desc{padding-top:13px}.slab{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.linea{border-bottom:1px solid var(--hair);padding-bottom:12px}.stack{display:flex;flex-direction:column}.entry{border-bottom:1px solid var(--hair);position:relative;padding:10px 8px;display:flex;align-items:center;gap:14px;font-weight:560;text-align:left;font-size:15px}.entry .idx{color:#a1b0a8;font-size:13px;font-weight:400;min-width:46px;letter-spacing:0}.entry.active{background:#2b3024;color:var(--gold);box-shadow:inset 3px 0 var(--gold)}.entry.active .idx{color:var(--gold)}
+.sub{margin:34px 0 16px}.films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}.film{text-align:left;min-width:0}.film .pic{aspect-ratio:16/9;background:var(--layer);position:relative;overflow:hidden}.film img{object-fit:cover;filter:saturate(.9);transition:transform .22s}.film:hover img{transform:scale(1.025)}.dur{position:absolute;bottom:7px;right:7px;background:#0b120fe0;padding:2px 7px;letter-spacing:.015em}.film strong{font-size:17px;display:block;margin:10px 0 3px}.film.active strong{color:var(--gold)}.film.active .pic{outline:2px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.face, .ref,.look{display:block;position:relative;background:var(--layer);width:100%;overflow:hidden;cursor:zoom-in}
+.face{aspect-ratio:1.01;background-color:#485964}.face img,.look img{object-fit:cover}.caption{background:var(--layer);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}.caption b{font-size:15px;font-weight:600}.caption .k{font-size:12px}.expand{position:absolute;bottom:10px;right:10px;width:29px;height:29px;background:#111b17dd;color:white;display:grid;place-items:center;border-radius:2px}.ref:hover .expand,.face:hover .expand,.look:hover .expand{color:var(--gold)}
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.ref{aspect-ratio:1.47;background:#151b17}.refs figure{align-self:start}.refs .caption{font-size:14px;padding:11px 10px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.look{aspect-ratio:1.26}.pair{isolation:isolate;position:relative;max-width:1170px;margin:auto;width:100%;aspect-ratio:1.9;overflow:hidden;--separa:50%;background:var(--layer)}
+.pair img{position:absolute;inset:0;object-fit:cover}.pair #corte{clip-path:inset(0 calc(100% - var(--separa)) 0 0)}.pair input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.pair i{position:absolute;left:var(--separa);top:0;bottom:0;border-left:2px solid var(--gold);pointer-events:none}.pair i:before{content:"↔";font:24px var(--text);display:grid;place-content:center;width:44px;height:44px;background:var(--gold);color:#162019;position:absolute;left:-23px;top:calc(50% - 22px);border-radius:50%}.pair:focus-within{outline:2px solid var(--gold)}
+.pair .k{background:var(--ground);position:absolute;left:12px;top:12px;padding:6px 12px;z-index:1;pointer-events:none}.pair .k:last-child{left:auto;right:12px}
+
+.statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border-block:1px solid var(--hair);margin-bottom:20px}.stat{background:#17211b;display:grid;padding:16px 20px;color:var(--sub);font-size:14px;gap:3px}.stat strong{font:700 36px var(--cond);color:var(--paper)}
+.search{background:var(--layer);font-size:15px;min-height:42px;padding:6px 13px;border-radius:3px;border:1px solid #526057;min-width:210px}.search::placeholder{color:#9faea4}.scroll{width:100%;overflow:auto}table{width:100%;font-size:15px;border-collapse:collapse;text-align:left}th,td{padding:15px 13px;vertical-align:top;border-bottom:1px solid var(--hair)}th{color:var(--gold);font:600 13px var(--small);text-transform:uppercase;letter-spacing:.06em;background:#222f28}td:first-child{width:30%;font-weight:620}td{color:#d7dfd7}tr:hover td{background:var(--layer)}.tag{font:600 12px var(--small);text-transform:uppercase;letter-spacing:.025em;white-space:nowrap;color:var(--teal)}.tag.warn{color:var(--gold)}.tag.light{color:var(--sub)}
+.docs{display:grid;grid-template-columns:minmax(211px,21%) minmax(0,1fr);gap:21px}.evi{width:100%;aspect-ratio:1360/817;background:#19231f;cursor:zoom-in}.navdoc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}.docs .entry{display:grid;gap:4px;padding:10px 14px}.docs h2{font-size:22px}.folder{overflow:auto;max-height:calc(100vh - 270px);min-height:360px}.entry small{color:var(--sub);font-size:13px;font-weight:400}
+dialog{padding:0;border:0;background:#0b110e;color:var(--paper);overflow:hidden;margin:auto;width:100vw;height:100dvh;max-width:100%;max-height:100%}dialog::backdrop{background:#090e0bee}body:has(dialog[open]){overflow:hidden}.lightbar{display:flex;align-items:center;padding:9px 3vw;gap:12px;height:66px;border-bottom:1px solid var(--hair)}.lightbar h3{flex:1;font-size:16px}#visor{height:calc(100dvh - 66px);width:100%;overflow:auto;cursor:zoom-in;display:flex}#visor img{max-width:none;flex:none;margin:auto;height:100%;width:100%;object-fit:contain}#visor.grande{cursor:zoom-out}#visor.grande img{width:max(150%,1600px);height:auto}
+footer{padding:22px 0 30px;border-top:1px solid var(--hair);color:var(--sub)}footer .slab{font-size:13px;gap:16px;flex-wrap:wrap}footer a{color:var(--sub)}.creditos{display:flex;flex-wrap:wrap;gap:14px}
+@media(min-width:1700px){.entry{padding-block:14px}.view{padding-top:46px}}
+@media(max-width:1140px){.player{gap:17px;grid-template-columns:minmax(0,1fr) 265px}.entry{font-size:14px;gap:8px;padding:9px 7px}.top{gap:26px}.wrap{width:94%}.bar{gap:14px}.right{gap:8px}.choice button,.but{padding:8px 12px}.films{grid-template-columns:repeat(3,1fr)}.face{aspect-ratio:.84}.top .flag{font-size:10px}.controls{flex-wrap:wrap}.folder{max-height:480px}}
+@media(max-width:915px){.top{gap:0;flex-wrap:wrap;padding:7px 0 0}.top .logo{font-size:22px}.top .logo svg{width:38px}.top .flag{font-size:11px}nav{width:100%;min-height:45px;overflow:auto;scrollbar-width:none;justify-content:space-between;gap:20px}nav a{font-size:14px}.view{padding-top:23px}.player,.docs{grid-template-columns:1fr}.stack:not(.folder){display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.controls{gap:4px}.films,.refs{grid-template-columns:1fr 1fr}.folder{min-height:auto;max-height:0;visibility:hidden;position:absolute}.pair{aspect-ratio:1.36}.grid{gap:9px}.docs select{max-width:100%}.lightbar .full{display:none}.caption{display:block;padding:8px}.caption b{font-size:14px}.grid .caption .k{display:block;font-size:11px}.stat{padding:10px 9px}.lightbar h3{font-size:13px}.lightbar{gap:6px}.mini,.k{font-size:11px}}
+@media(min-width:916px){#selPdf{display:none}}
+@media(max-width:590px){.wrap{width:93%}.bar{margin-bottom:15px}nav{gap:17px}nav a{font-size:13px}.view{padding-top:19px}.mini{letter-spacing:.01em}.choice{flex-wrap:nowrap;max-width:100%;overflow:auto;scrollbar-width:none;gap:1px}.choice button,.but{padding:8px 10px;white-space:nowrap;font-size:13px}.right{width:100%}.films .mini{font-size:10px}.film strong{font-size:15px}.controls button{font-size:12px;padding:6px}.controls output{padding:0 1px;font-size:12px}.controls{padding:6px}.stack:not(.folder){grid-template-columns:1fr}.desc,.hint{font-size:14px}#bigplay span{width:54px;height:54px}.grid{grid-template-columns:1fr}.face{aspect-ratio:1.28}.caption,.grid .caption{display:flex}.statbar{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:30px}.stat{font-size:13px}.duo{gap:5px}.look{aspect-ratio:.75}.pair{aspect-ratio:.95}.pair .k{font-size:10px}.sub{margin-top:27px}th,td{padding:10px 6px;font-size:13px}.tag{font-size:10px;white-space:normal}.entry{font-size:14px}.folder{display:none}.lightbar .but{padding-inline:7px}#cambiavista .choice{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.bar input{width:100%;max-width:100%}.clips .bar{display:block}.clips .bar .right{margin-top:12px}.search{min-width:0}.refs{gap:10px}.refs .caption{font-size:12px}.logo{gap:6px}.foot{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.regla{margin:45px 0 30px;border-top:1px solid var(--hair)}.carga{display:grid;align-items:start;grid-template-columns:minmax(270px,1fr) minmax(0,2fr);gap:3vw}
+.carga>div:first-child{padding:22px;background:#19251f}.carga .hint{margin:10px 0 20px}.carga .scroll{max-height:462px}.carga th{position:sticky;top:0}.carga td:first-child{width:auto}.carga td{padding:9px 12px;font-variant-numeric:tabular-nums}.carga td:last-child{text-align:right;white-space:nowrap}.carga tr:last-child td{border-bottom:0}.kg{font:700 44px/1 var(--cond);color:var(--gold)}.carga small{font:500 13px var(--small)}#barras label{display:grid;gap:6px;font-size:14px;margin-top:12px}#barras label span{display:flex;justify-content:space-between;align-items:center}#barras meter{width:100%;height:8px;accent-color:var(--teal)}#barras meter::-webkit-meter-optimum-value{background:var(--teal)}#barras meter::-webkit-meter-bar{background:#34443b;border:0}
+details summary{cursor:pointer;color:var(--sub);font-weight:600;padding:12px 0}.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(263px,100%),1fr));gap:0 28px}.fichas>div{display:grid;grid-template-columns:1fr auto;gap:7px 10px;padding:13px 0;border-bottom:1px solid var(--hair)}.fichas b{font-size:15px;font-weight:540}.fichas small{grid-column:1/-1;font-size:14px;color:var(--sub)}.fichas i{font:14px var(--small);font-style:normal;color:var(--teal)}
+.rg .look,#ruido .look{aspect-ratio:16/9}.rg .caption{flex-wrap:wrap}.rg .caption .k{font-size:11px;letter-spacing:.025em}.rg .caption b{font-size:15px}#coleccion figure{background:var(--layer)}#coleccion .caption{display:grid;gap:6px}#coleccion .k{text-transform:none;font-size:12px;color:var(--sub)}#coleccion .caption b{font-size:17px}#coleccion figure[data-activo] b:after{content:'EN PERSONAJE';font:600 10px var(--small);color:var(--teal);margin-left:14px}#prendas{font-size:16px;color:var(--paper)}#prendas span{display:inline-block;margin-right:19px}#prendas small{display:block;color:var(--sub);font-size:13px}#elegirRol{max-width:100%}
+@media(max-width:1035px){.top{gap:18px}nav{gap:18px}.carga{grid-template-columns:1fr 1.5fr}}
+
+@media(max-width:740px){.carga{grid-template-columns:1fr}.rg{grid-template-columns:repeat(2,minmax(0,1fr))}#figConj figure:first-child,#driles figure:first-child,#disposicion figure:first-child{grid-column:1/-1}.rg .caption .k{display:block}.rg .caption{padding:10px}.fichas>div{padding:10px 2px}.carga .scroll{max-height:none}#coleccion{grid-template-columns:1fr}}
+@media(max-width:560px){.rg{grid-template-columns:1fr}.rg .caption{display:flex}.rg#poses{grid-template-columns:repeat(2,minmax(0,1fr))}.rg .caption b{font-size:14px}.carga td{padding:8px 4px;font-size:13px}.carga th{font-size:11px}#prendas span{width:45%;margin-right:4%;margin-bottom:9px}}.choice button[aria-pressed=true],#velocidad button[aria-pressed=true]{background:var(--gold);color:var(--ground);border-color:var(--gold);font-weight:700}.top .flag{white-space:nowrap}nav{gap:clamp(14px,1.7vw,36px)}
+@media(min-width:916px)and(max-width:1100px){.top .flag{display:none}.top nav{margin-left:auto}}
+#uniformes{scroll-margin-top:94px}#patrulla{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}#patrulla .look{aspect-ratio:.745}#patrulla .look img{object-position:left center}#patrulla.enVivo .look img{object-position:center}#patrulla.enVivo .look{aspect-ratio:.89}#uniformes .hint a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+#refpn .ref{aspect-ratio:1.61}#refpn .ref img{object-fit:contain}
+@media (max-width:880px){#patrulla{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#patrulla .caption{padding:8px}#patrulla .caption b{font-size:14px}}
+</style></head><body>
+<header><div class="wrap top">
+<a href="#videos" class="logo" aria-label="Inicio de Cóndor"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M1 5l19 4 9 7 2-1 1-5 6 1 2 4-5-1 2 4 9-8 17-5-6 7-12 6 12-3-6 6-10 3 7 1-7 4-6-1 3 8-6 3-6-3 3-8-6 1-7-4 8-1-11-3-6-6 12 3-12-6z"/></svg>CÓNDOR</a>
+<nav aria-label="Secciones"><a href="#videos">Videos</a><a href="#rostros">Rostros</a><a href="#equipo">Equipo</a><a href="#armas">Armas</a><a href="#acciones">Animaciones</a><a href="#laminas">Láminas</a><a href="#vehiculos">Vehículos</a></nav>
+<span class="flag">En revisión</span></div></header>
+<main class="wrap">
+<section class="view" id="videos">
+<div class="bar"><div><div class="k" id="vmeta">Godot · Pruebas de personaje</div><h1 id="nombre">El fusilero</h1></div><div class="right"><a class="but line" href="#armas">Escuchar las armas ↗</a><a class="but line" href="#acciones">Controles y pendientes ↗</a><a class="but line" id="guardar" download>Guardar MP4 ↓</a></div></div>
+<div class="player"><div><div class="screen"><video controls preload="metadata" playsinline id="pelicula" aria-label="Video de la partida"></video><button id="bigplay" aria-label="Reproducir"><span><svg viewBox="0 0 24 24" width="32" fill="currentColor"><path d="M6 3v18l15-9z"/></svg></span></button></div>
+<div class="controls"><div><button id="menos" title="Cuadro anterior [ , ]" aria-label="Cuadro anterior">◀│</button><output id="instante">00:00</output><button id="mas" title="Cuadro siguiente [ . ]" aria-label="Cuadro siguiente">│▶</button></div><div id="velocidad" aria-label="Velocidad"></div></div>
+<p class="desc" id="contenido"></p></div>
+<aside><div class="slab linea"><h3>En esta toma</h3><span id="duracion" class="mini"></span></div><div class="stack" id="caps"></div><button id="repetir" class="but line" aria-pressed="false">↻ Repetir capítulo</button></aside></div>
+<div class="slab sub"><h2>Grabaciones</h2><span class="mini" id="nfilms"></span></div><div class="films" id="gal"></div>
+</section>
+<section class="view" id="rostros">
+<div class="bar"><div><div class="k">01 — 03 &nbsp; / &nbsp; Misma luz y encuadre</div><h1>Rostros</h1></div><div class="right"><div class="choice" id="ang"></div><div class="choice" id="casco"></div></div></div>
+<div class="grid" id="retratos"></div>
+<p class="desc">Los tres retratos son ficticios. Se generaron el frente y el perfil para proyectar la piel sobre una base de 900 triángulos. Cada cabeza admite las otras texturas, el parpadeo y la apertura de boca. Pulsa una vista para ampliarla.</p>
+<div class="slab sub"><h2>Comparación directa</h2><a class="but" href="#laminas/0">Ver las 18 vistas ↗</a></div><div class="refs" id="referencias"></div>
+</section>
+<section class="view" id="armas">
+<div class="bar"><div><div class="k">En revisión &nbsp; / &nbsp; Capturas de Godot</div><h1>Armas y posturas</h1></div></div>
+<div class="slab" style="flex-wrap:wrap;gap:14px;margin-bottom:18px"><div class="choice"><a class="but" href="#videos/0">▷ Granada y humo</a> <a class="but" href="#videos/1">▷ Asomo y retroceso</a> <a class="but" href="#videos/2">▷ Siete recargas</a> <a class="but" href="#videos/3">▷ Sonido</a></div></div>
+<div class="slab sub" style="flex-wrap:wrap;gap:10px"><h2>Desde el hombro</h2><div class="choice" style="flex-wrap:wrap" id="visorActual"></div></div>
+<p class="desc" id="avisoActual"></p><div class="grid rg" id="serieActual"></div>
+<div class="slab sub" style="flex-wrap:wrap;gap:10px"><h2>Granada y humo</h2><div id="lanceActual" class="choice" style="flex-wrap:wrap"></div></div>
+<p class="desc">Pulsa <b>4</b> una vez. El soldado sostiene el arma con la izquierda y suelta con la derecha. Si quedan granadas de fragmentación, usa una primero. Después usa humo. El contador cambia en el instante de la suelta.</p>
+<div class="grid rg" id="lances"></div>
+<p class="hint">Las vistas de perfil y frente prueban dos velocidades del mismo gesto. En marcha y de rodilla se usa la velocidad normal. Pulsa las imágenes para ampliar.</p>
+<div class="slab" id="bancoAudio"><h2>Prueba de sonido</h2><span class="mini">7 armas · Muestras de la mezcla</span></div>
+<div class="choice" id="listaAudio" style="flex-wrap:wrap;margin:14px 0"></div>
+<div class="slab" style="flex-wrap:wrap;gap:12px"><audio aria-label="Siete disparos y series cortas" id="sonidoPie" preload="metadata" controls style="height:40px;width:min(100%,430px)"></audio><b id="nombreAudio" aria-live="polite"></b></div>
+<p class="desc">Pulsa un nombre para oír el arma. En el juego, <b>7</b> cambia de fusil en la base o en cualquier lugar de la prueba a pie. <b>1</b> cambia de modo y <b>6</b> selecciona la ráfaga del M16A4 o limita el automático a tres tiros mientras mantienes el botón. Cada arma conserva su selección.</p>
+<p class="hint"><b>RePág / AvPág</b> ajustan el campo de visión entre 70° y 120°. <b>Inicio</b> restaura 100°. También puedes ajustarlo de grado en grado en Opciones.</p>
+<p class="hint"><b>V</b> junto al vehículo detenido pide a la escuadra que suba. Pulsa <b>F</b> para ocupar el volante. Con el vehículo parado, <b>V</b> baja al grupo. En el blindado, <b>G</b> alterna la torreta y el volante.</p>
+<div class="bar sub"><h2>Vista y recarga</h2><div class="choice" id="selectorPorte" style="flex-wrap:wrap"></div></div>
+<p class="desc"><b>Esc → Soldado y equipo → Armas</b>. Selecciona el modelo y pulsa <b>Aplicar al soldado</b>. En la prueba a pie, <b>Reponer para la prueba</b> llena las armas y da ocho proveedores. Puede añadir un arnés y bolsillos si hacen falta.</p>
+<div class="grid rg" id="disposicion"></div>
+<p class="desc">El cañón parte al hombro hacia el centro de la vista. La rueda o <b>3</b> cambian la postura. El botón derecho acerca el ojo a la mira y <b>I</b> activa la inspección. Usa <b>1</b> para el fusil y <b>2</b> para la pistola.</p>
+<div class="bar sub" id="masAgarres"><h2>Mano de apoyo</h2><div class="choice" id="tomamano"></div></div>
+<p class="desc">Pulsa <b>5</b> para cambiar de agarre. El fusil recuerda tu elección cuando vuelves de la pistola. La mano se aparta para la recarga y vuelve a la posición elegida.</p>
+<div class="choice" id="apoyovista"></div><div class="duo" id="detallesMano"></div>
+<p class="hint" id="alcanceMano"></p>
+<div class="slab sub"><h2>Siete posturas del arma</h2><div class="choice" id="fichaPostura"></div></div>
+<div class="grid rg" id="poses"></div>
+<details class="sub"><summary style="cursor:pointer">Más ángulos del fusil y la pistola</summary><div class="grid rg" id="anteriores"></div></details>
+<div class="slab sub"><h2>Modelos del taller</h2><span class="mini" id="nArmas"></span></div>
+<p class="hint">El jugador puede probar seis fusiles y la PC-9. Las imágenes de postura muestran el GA-23 y la pistola. El taller incluye variantes, accesorios y armas de apoyo. Las cifras bajo cada foto son tiempos de los clips mecánicos guardados en el modelo. En partida manda la maniobra del personaje.</p>
+<div class="bar"><div class="choice" id="grupoArmas"></div><input type="search" class="search" id="buscarArma" placeholder="Buscar por nombre" aria-label="Buscar arma"></div>
+<div class="grid rg" id="coleccion"></div><div class="sub"><a class="but line" href="#acciones/1">Todas las recargas ↗</a></div>
+<details class="sub"><summary>Revisión de imagen · Rastros sobre la mira</summary><p class="hint">Al presentar varios modelos seguidos, el filtro temporal conservaba parte del anterior durante unos cuadros. Se repitió la prueba en resolución nativa, con las mismas mallas.</p><div class="duo" id="ruido"></div></details>
+</section>
+<section class="view" id="equipo">
+<div class="bar"><div><div class="k">Vestuario &nbsp; / &nbsp; 05 conjuntos</div><h1>Equipo del soldado</h1></div><div class="right"><a class="but line" id="irPN" href="#equipo/policia">Uniformes de Policía ↓</a><div class="choice" id="conj"></div></div></div>
+<div id="figConj" class="grid rg"></div>
+<p id="prendas" class="desc"></p>
+<div class="bar sub"><div><div class="k">Pausa &nbsp; / &nbsp; Soldado y equipo &nbsp; / &nbsp; Acabados</div><h2>Elige cada pieza</h2></div><div class="choice" id="verLona"></div></div>
+<p class="desc">Las dos versiones de campaña siguen disponibles. Elige <b>Todo pixelado</b> para recuperar el acabado inicial o <b>Campaña</b> para usar la lona oliva. Puedes combinar chaleco, arnés, fundas, morral y tocado sin alterar la carga.</p>
+<div class="duo" id="combinaciones"></div><p class="hint">El casco, la gorra y el sombrero compartían la misma tela en los dos conjuntos. Ahora se puede escoger entre pixelado, verde liso y grafito. Pulsa las capturas para ampliarlas.</p>
+<div id="uniformes">
+<div class="bar sub"><div><div class="k">Pausa &nbsp; / &nbsp; Soldado y equipo &nbsp; / &nbsp; Servicio</div><h2>Policía Nacional</h2></div><div class="choice" id="verPN"></div></div>
+<div id="patrulla"></div>
+<p class="desc">El patrullero lleva chaleco reflectivo sobre verde. Carreteras usa chaqueta de alta visibilidad y gorra de plato. Los comandos Jungla llevan las gafas sobre el casco y COPES las lleva puestas. Cambia de vista o amplía cada captura para ver el conjunto.</p>
+<p class="hint">Se conserva el rostro, el esqueleto y el bando. Puedes quitar los accesorios de servicio y combinar el resto del equipo. Si eliges un arnés o una coraza, sustituyen el reflectivo de patrulla. Al retirar las fundas, los proveedores de repuesto pasan a la reserva.</p>
+<div class="bar sub"><h3>Fotos de época y referencia de juego</h3><div class="choice" id="refServicio"></div></div>
+<div class="grid" id="refpn"></div>
+<p class="hint" id="fuentePN"></p>
+</div>
+<div class="slab sub"><h2>Camuflado colombiano</h2><div class="choice" id="tela"></div></div>
+<div class="grid rg" id="driles"></div>
+<p class="desc">En pausa, abre <b>Soldado y equipo</b> y cambia el dril. Selva y Campaña varían el reparto de manchas. Se conserva el patrón anterior para comparar los tres con la misma luz. En la muestra nueva, el café ocupa cerca del 10 % de la textura frente al 16 % inicial.</p>
+<div class="refs" id="refdril"></div>
+<p class="hint">Las dos fotos del uniforme muestran distinta luz y distintos cortes de tela. Sirven para revisar la escala y la distribución del color. Los porcentajes corresponden a las texturas del juego.</p>
+<div class="slab sub"><h2>Inventario por función</h2><select class="search" aria-label="Elegir función del soldado" id="elegirRol"></select></div>
+<div class="carga"><div><div id="numerosCarga"></div><p id="baseCarga" class="hint"></p><div id="barras"></div></div><div class="scroll"><table id="cargaActual"></table></div></div>
+<div class="bar sub"><h2>Piezas disponibles</h2><div class="choice" id="tipoEq"></div></div><div id="metaEq" class="fichas"></div>
+<p class="hint">El peso sale de la ficha inicial de cada función. En partida cambia con el equipo, el tocado y lo que se recoge o consume. Algunas piezas existen como inventario y aún carecen de modelo propio.</p>
+<div class="regla"></div>
+<div class="bar"><div><div class="k">Materiales · Serie de referencia</div><h2>Contraste de la lona</h2></div><div class="choice" id="equip"></div></div>
+<div class="slab bar" id="cambiavista"><div class="choice" id="encuadre"></div><div class="choice" id="cuadros"></div></div>
+<div class="duo" id="dos"></div><div class="pair" id="uno"><img id="nuevo" alt="Equipo con más contraste"><img id="corte" alt="Equipo anterior"><input type="range" min="0" max="100" value="50" aria-label="Porcentaje de la versión anterior"><span class="k">Antes</span><i></i><span class="k">Ahora</span></div>
+<div class="bar sub"><p class="hint">Se mantuvieron el camuflado, la distancia y la luz. Cambiaron el tono de la lona, la trama de las cintas y el desgaste de los bordes.</p><a href="#laminas/1" class="but">Comparar con las fotos ↗</a></div>
+<div class="refs" id="eqrefs"></div>
+</section>
+<section class="view clips" id="acciones">
+<div class="bar"><div><div class="k">Inventario de la copia de desarrollo</div><h1>Animación y controles</h1></div><div class="right"><a class="but line" id="csv" download>Guardar tabla ↓</a></div></div>
+<div class="statbar" id="cifras"></div>
+<div class="slab bar"><div class="choice" id="criterio"></div><input type="search" class="search" placeholder="Buscar en esta tabla" id="q" aria-label="Buscar por acción, arma o clip"></div>
+<p class="hint" id="nota"></p><div id="estado" class="choice sub"></div>
+<div class="slab sub"><h2 id="tab"></h2><span id="cuantos" class="mini"></span></div><div class="scroll"><table id="resultados"></table></div>
+</section>
+<section class="view" id="laminas">
+<div class="bar"><div><div class="k">Diseño del personaje · Archivo de pruebas</div><h1>Láminas</h1></div><select class="search" aria-label="Elegir documento" id="selPdf"></select><span class="mini" id="totalp"></span></div>
+<div class="docs"><div class="folder stack" id="titulos"></div><div><div class="navdoc"><h2 id="tit"></h2><div class="right"><button id="prev" class="but" aria-label="Página anterior">←</button><span class="mini" id="pagina"></span><button id="next" class="but" aria-label="Página siguiente">→</button><button class="but line" id="zoom">Ampliar</button></div></div><button class="evi" id="documento"></button><p class="desc" id="explica"></p></div></div>
+</section></main>
+<footer><div class="wrap slab"><div>Archivo local &nbsp; / &nbsp; <span id="fec"></span> · Bogotá</div><div class="creditos"><a href="https://community.bistudio.com/wiki/Operation_Flashpoint%3A_FAQ%3A_Miscellaneous" target="_blank" rel="noreferrer">Rostros de OFP ↗</a><a href="https://community.bistudio.com/wiki/ArmA%3A_Armed_Assault%3A_FAQ" target="_blank" rel="noreferrer">Perfiles de ArmA ↗</a><a href="https://www.free3dtutorials.com/creating-facehead-textures-for-humanoid-game-characters.php" target="_blank" rel="noreferrer">Proyección de texturas ↗</a></div></div></footer>
+<dialog aria-label="Imagen a tamaño completo" id="full"><div class="lightbar"><h3 id="toma"></h3><button class="but line" id="back" aria-label="Imagen anterior">←</button><button class="but line" id="forth" aria-label="Imagen siguiente">→</button><button class="but" id="doble">Ampliar</button><button class="but" id="cerrar" aria-label="Cerrar">✕</button></div><div id="visor"><img alt="" id="grande"></div></dialog>
+
+<script>
+'use strict';
+const D={"fecha":"20.12.2026 · 15:56","videos":[["Granada y humo","El fusil pasa a la mano de apoyo y la granada sale de la derecha. Las dos cámaras exteriores comparan el gesto más lento y más rápido. Las cámaras de juego muestran el ritmo normal, en marcha y de rodilla.","Granada_y_humo_hd","Granada_y_humo_portada",11.633333,[[0,"Perfil · 76 %"],[3.24,"Frente · 123 %"],[5.6,"En marcha"],[8.21,"Humo de rodilla"]],0,1080],["Al hombro, asomo y retroceso","Armería y campo visual a cámara lenta. Desde el primer disparo se reproduce la partida a velocidad normal con su sonido.","Armeria_y_postura_hd","Armeria_y_postura_portada",17.366667,[[0,"Cambiar de arma"],[1.62,"Campo visual"],[4.05,"Retroceso"],[4.95,"Q y E · Primera"],[8.74,"Q y E · Tercera"],[13.02,"Mira"],[14.84,"Recarga táctica"]],0,1080],["Siete armas en partida","Disparo y mira en primera persona, seguidos de cada recarga en vacío con una cámara exterior de revisión. La prueba usa una ayuda de tres tiros en los fusiles automáticos. El M16A4 usa su ráfaga propia.","Siete_en_partida_hd","Siete_en_partida_portada",49.866667,[[0,"GA-23"],[7.3,"GA-21"],[14.6,"GA-22"],[21.9,"M4A1"],[29.2,"M16A4"],[36.5,"KR-47"],[43.8,"PC-9"]],0,900],["A pie y al hombro","Cambio de cámara y de arma, casquillos, fogonazo y sonido capturados directamente en Godot. En esta toma se oyen también los motores de los vehículos de la base.","tiro_pie_hd","tiro_pie_portada",8.433333,[[0,"Fusil"],[3.1,"Tercera persona"],[4.55,"Casquillos"],[6.38,"Pistola"]],0,720],["El fusilero","Rostros, vestuario y movimiento en una partida de prueba. La vista exterior usa una cámara de revisión. El gesto de voz se activa sin diálogo.","Rostros_y_equipo_hd","Rostros_y_equipo_portada",41.533333,[[0.0,"A · Casco y mentonera"],[3.2,"B · Mirada y voz"],[6.4,"C · Cuello y chaleco"],[9.6,"Correaje y morral ligero"],[12.4,"Chaleco pesado"],[17.567,"Equipo de selva"],[21.233,"Pistola"],[25.233,"Camiseta y brazalete"],[29.2,"Uniforme mixto"],[32.5,"Bosque"],[35.2,"Primera persona"]],0,1080],["Guardias y pistola","Cambio de arma, disparo, recarga y examen. Prueba intermedia con el rostro anterior. Faltan ajustes de contacto con las bolsas.","Posturas_en_prueba_mem","Posturas_en_prueba_portada",26.367,[[0.0,"Guardia al pecho y guardias cortas"],[7.233,"Cambio a la PC-9"],[13.833,"PC-9 en primera persona"],[18.567,"Inspección de las dos armas"]],1,540],["Mano y hombro","Revisión inicial de la recarga y la mirada hacia el proveedor en primera persona. La maniobra en vacío se revisa aparte.","Recarga_y_mirada_mem","Recarga_y_mirada_portada",16.333333,[[0.0,"Hombro y cuello"],[4.967,"Apoyo y recarga"],[9.933,"Primera persona"]],1,720],["Marcha y sigilo","Marchas del uniforme colombiano. Esta grabación usa las caras y el color del equipo anteriores.","Marcha_20dic_mem","Marcha_20dic_portada",25.7,[[0,"Marcha y sigilo"]],1,720],["Paso de obstáculos","Primera prueba de la trepa en dos cámaras. Se conserva para comparar la animación.","Paso_en_dos_camaras_mem","Paso_en_dos_camaras_portada",9.533333,[[0,"Paso de obstáculos"]],1,504],["Versión de contraste","Referencia de la revisión anterior. Observa el contorno del cuello, el sombreado de las cejas y las bolsas.","Personajes_20dic_mem","Personajes_20dic_portada",34.533333,[[0.0,"Patrulla"],[2.6,"Correaje y morral ligero"],[5.4,"Chaleco pesado"],[10.567,"Equipo de selva"],[14.233,"Pistola"],[18.233,"Camiseta y brazalete"],[22.2,"Uniforme mixto"],[25.5,"Bosque"],[28.2,"Primera persona"]],1,720]],"books":[["Gris neutro","Pantalón y calzado",["Prendas_y_botas_3"],1],["Camuflado","Escala del pixelado",["Pixelado_02_2","Pixelado_02_3"],1],["Ajuste","Hombro y cuello",["Hombro_y_recarga_2"],1],["Texturas","Ensayo anterior de 512 y 1.024 px",["Rostros_03_4","Rostros_03_5","Rostros_03_6","Rostros_03_7","Rostros_03_8","Rostros_03_9"],1],["Vehículos","Uso, flota de Valle25, seis ruedas, Hilux y M1117",["Vehiculos_22dic_1","Vehiculos_22dic_2","Vehiculos_22dic_3","Vehiculos_22dic_4","Vehiculos_22dic_5","Vehiculos_22dic_6","Vehiculos_22dic_7"],0]],"fotos":{"0":"base_0","41":"base_41","90":"base_90","360":"base_360","401":"base_401","450":"base_450","720":"base_720","761":"base_761","810":"base_810","1080":"base_1080","1121":"base_1121","1170":"base_1170","1440":"base_1440","1481":"base_1481","1530":"base_1530","1800":"base_1800","1841":"base_1841","1890":"base_1890"},"refs":[],"pares":[[["base_22","lona118_base_22"],["base_140","lona118_base_140"],["quieto0_-14","lona118_quieto0_-14"],["base_16","lona118_base_16"]],[["base_382","lona118_base_382"],["base_500","lona118_base_500"],["quieto0_346","lona118_quieto0_346"],["base_376","lona118_base_376"]],[["base_742","lona118_base_742"],["base_860","lona118_base_860"],["quieto0_706","lona118_quieto0_706"],["base_736","lona118_base_736"]]],"acciones":[["Caminar, trotar, correr, retroceder y desplazarse a los lados","Activo. Hay marchas de pie y agachado, giro e inclinación según el terreno."],["Apuntar, respirar y disparar","Activo en primera y tercera persona. El apoyo, el retroceso y el movimiento del índice se suman en tiempo de juego."],["Guardias y revisión","Rueda o 3 alternan al hombro hacia el centro (inicial), baja, alta, corta, ladeada, al pecho y lista al frente. I inicia o termina la inspección."],["Asomarse","Mantén Q a la izquierda o E a la derecha. Compatible con mira y movimiento a pie. Suelta para regresar."],["Lanzar","4 inicia el gesto. Con la izquierda en el fusil, la derecha suelta la granada en el cuadro 56 del clip. El contador baja al soltarla. Usa humo al terminar la fragmentación."],["Fusiles y pistola","Esc → Soldado y equipo → Armas → Aplicar al soldado. En la prueba puedes reponer munición y ocho proveedores. 7 recorre GA-23, GA-21, GA-22, M4A1, M16A4 y KR-47 en la base o en cualquier lugar de la prueba a pie. 1 selecciona el fusil o cambia de modo. 2 selecciona la PC-9. Cada arma recuerda su munición y su modo."],["Ráfaga","6 selecciona la ráfaga del M16A4. En los fusiles automáticos permite limitar una pulsación a tres tiros. Es una ayuda del juego."],["Recarga","R cambia el proveedor. Dura 2,30 s con cartuchos y 3,41 s en vacío. Hay manija lateral, manija superior, retén y corredera según el arma."],["Mano de apoyo","5 recorre los agarres compatibles. Cada fusil recuerda el que elegiste al cambiar de arma."],["Campo de visión","RePág y AvPág cambian el ángulo horizontal de 5° en 5°. Inicio vuelve a 100°. En Opciones se puede elegir de 70° a 120° en pasos de 1°."],["Pisada y equilibrio","Cada pie busca el suelo. En pendiente fuerte se pierde apoyo y una caída con suficiente velocidad y carga activa el cuerpo físico."],["Vestuario","Menú de pausa, Soldado y equipo. Escoge dril, cara, chaleco, arnés, bolsas, morral y tocado."],["Obstáculos","El controlador mide la altura, el fondo y el apoyo al otro lado. La carga cambia la altura y el tiempo de trepa. Falta comprobar el remate en techos."],["Escuadra y vehículos","V junto al vehículo parado pide al grupo que suba. F ocupa el volante. Con el vehículo parado, V baja al grupo. En el blindado, G alterna la torreta y el volante."],["Policía","El menú incluye patrulla, vías, Jungla y COPES. Faltan las señales para atender un retén continuo."],["Reacción, ayuda, puerta, subir y bajar del auto, levantarse, rodar","Hay gestos asignados en el controlador. La asignación por sí sola no confirma que todas las interacciones los llamen."],["Descansar, acostarse, giros en el suelo","Hay clips de sentado, tendido y rodada. Falta verificar la interacción continua, las transiciones y ambos lados."],["Patada a la puerta, saludo, ejercicios, tiro de cadera rival","Pendiente de integrar y probar."],["Campamento","Faltan los gestos de montaje y recogida, y comprobar el despeje circular de vegetación."],["Reloj, mapa, tableta, lectura, comida, binoculares y radio","Pendiente de comprobar cada gesto en la interacción jugable."],["Gancho, rápel y paracaídas","Falta comprobar el recorrido completo del soldado en los tres casos."],["Cara","Parpadeo, dirección de mirada, apoyo de mejilla, voz y tensión son capas del personaje. Las nuevas tres caras siguen en revisión."]],"armas":[["AK47","2.2","2.8","6"],["AL5","4.2","4.833","8"],["FL62","2.2","2.8","6"],["FT24","2.933","4.6","4"],["GA21","2.2","2.8","6"],["GA22","2.2","2.8","6"],["GA23","2.2","2.8","6"],["GC08","2.2","2.8","6"],["GC13","2.2","2.8","6"],["GC18","2.2","2.8","6"],["GR72","2.2","2.8","6"],["GT3","2.2","2.8","6"],["IGLA","—","4.0","4"],["KR47","2.2","2.8","6"],["M16A4","2.2","2.8","7"],["M4A1","2.2","2.8","7"],["M4C","2.2","2.8","7"],["MC4","2.2","2.8","7"],["MC4_MIRA","2.2","2.8","7"],["MC4_SIMPLE","2.2","2.8","7"],["MR16","2.2","2.8","7"],["PC9","1.833","2.167","5"],["PKM","4.2","4.833","8"],["RPG7","—","3.333","3"],["RPK","2.2","2.8","6"],["SA7","—","4.0","5"]],"clips":[["A_TPose","2.000","Pose fija"],["Auto_Baja","3.500","60"],["Auto_Conduce","5.033","27"],["Auto_Pasajero","2.700","31"],["Auto_Sube","3.067","60"],["Auxilio","4.200","28"],["Bajo","2.367","28"],["Barrida","1.633","23"],["Caida","1.967","28"],["Carga","1.633","20"],["Carga_Carrera","1.300","50"],["Carga_Paso","2.900","40"],["Carga_Quieto","10.033","50"],["Carrera","0.567","25"],["Conduce","1.367","15"],["Crouch_Fwd_Loop","1.600","1"],["Crouch_Idle_Loop","2.333","1"],["Dance_Loop","0.800","1"],["Death01","1.900","1"],["Driving_Loop","1.333","1"],["Empuja","2.167","27"],["Empujon","0.700","25"],["Fixing_Kneeling","4.133","1"],["Flota","2.700","23"],["Fusil_Apunta","3.100","27"],["Fusil_ApuntaBajo","2.000","27"],["Fusil_ARodilla","0.967","29"],["Fusil_Bajo","2.100","27"],["Fusil_Carrera","1.000","30"],["Fusil_DeRodilla","1.267","29"],["Fusil_GiroDer","1.033","30"],["Fusil_GiroIzq","1.033","30"],["Fusil_Granada","3.233","30"],["Fusil_Impacto","0.467","29"],["Fusil_Paso","1.000","28"],["Fusil_PasoAtras","1.000","26"],["Fusil_PasoDer","1.000","30"],["Fusil_PasoIzq","1.000","30"],["Fusil_Pausa","8.567","29"],["Fusil_Recarga","3.333","30"],["Fusil_Rodilla","1.733","25"],["Fusil_Sigilo","1.000","30"],["Fusil_SigiloAtras","1.000","30"],["Fusil_SigiloDer","1.000","30"],["Fusil_SigiloIzq","1.000","30"],["Fusil_Tendido","0.867","30"],["Fusil_Trote","1.000","30"],["GolpeCabeza","0.367","21"],["Granada","1.100","28"],["Guardia","2.033","17"],["Habla","2.367","25"],["Herido_Tendido","4.367","44"],["Hit_Chest","0.267","1"],["Hit_Head","0.333","1"],["Idle_Loop","2.000","1"],["Idle_Talking_Loop","2.333","1"],["Idle_Torch_Loop","1.000","1"],["Interact","1.600","1"],["Interactua","1.633","22"],["Jog_Fwd_Loop","0.733","1"],["Jump_Land","1.000","1"],["Jump_Loop","2.000","1"],["Jump_Start","1.067","1"],["Levanta","1.267","26"],["Nada","1.100","27"],["Paso","1.100","29"],["PasoFormal","1.100","25"],["Pausa","2.033","23"],["PickUp_Table","0.667","1"],["Pistol_Aim_Down","0.133","Pose fija"],["Pistol_Aim_Neutral","0.133","Pose fija"],["Pistol_Aim_Up","0.133","Pose fija"],["Pistol_Idle_Loop","1.333","1"],["Pistol_Reload","1.333","1"],["Pistol_Shoot","0.500","1"],["PistolaApunta","0.167","Pose fija"],["PistolaRecarga","1.367","25"],["Punch_Cross","0.800","1"],["Punch_Jab","0.667","1"],["Push_Loop","2.133","1"],["Radio","2.367","25"],["Reaccion","0.300","21"],["Recoge","0.700","19"],["Roll","1.167","1"],["Rueda","1.200","27"],["SaltoAire","2.033","22"],["SaltoCae","1.033","29"],["SaltoSube","1.100","27"],["Sentado","1.367","14"],["Sigilo","1.633","22"],["Sitting_Enter","1.033","1"],["Sitting_Exit","0.800","1"],["Sitting_Idle_Loop","1.333","1"],["Sitting_Talking_Loop","2.333","1"],["Spell_Simple_Enter","0.400","1"],["Spell_Simple_Exit","0.333","1"],["Spell_Simple_Idle_Loop","1.667","1"],["Spell_Simple_Shoot","0.400","1"],["Sprint_Loop","0.533","1"],["Swim_Fwd_Loop","1.067","1"],["Swim_Idle_Loop","2.667","1"],["Sword_Attack","1.200","1"],["Sword_Idle","1.333","1"],["Trepa","0.567","28"],["Trote","0.767","25"],["Walk_Formal_Loop","1.067","1"],["Walk_Loop","1.067","1"]],"estado":"Hay 7 armas y 2 recorridos de recarga por arma, para 14 combinaciones. La misma secuencia mueve las manos y el proveedor. Al vaciar el arma, la mano también busca la pieza de cierre correspondiente. En el video de la partida se ven las 7 recargas en vacío y 19 disparos.","equipo":{"objetos":{"funda_pc9":{"nombre":"Pistola PC-9 en funda","kg":1.05,"ocupa":0,"lugar":"cinto"},"corto_9":{"nombre":"Proveedor de 16 para PC-9","kg":0.24,"ocupa":0,"lugar":"cinto"},"proveedor_m":{"nombre":"Proveedor de 30 para M4A1 / M16A4","kg":0.49,"ocupa":1,"lugar":"porta"},"proveedor_kr":{"nombre":"Proveedor de 30 para KR-47","kg":0.82,"ocupa":1,"lugar":"porta"},"proveedor_556":{"nombre":"Proveedor de 35 (5,56)","kg":0.62,"ocupa":1,"lugar":"porta"},"proveedor_762":{"nombre":"Proveedor de 25 (7,62)","kg":0.95,"ocupa":1,"lugar":"porta"},"cinta_762":{"nombre":"Cinta de 100 (7,62)","kg":3.2,"ocupa":3,"lugar":"morral"},"granada_40":{"nombre":"Granada de 40 mm","kg":0.23,"ocupa":0.5,"lugar":"porta"},"granada_m67":{"nombre":"Granada de fragmentación","kg":0.4,"ocupa":1,"lugar":"porta"},"granada_humo":{"nombre":"Granada de humo","kg":0.54,"ocupa":1,"lugar":"porta"},"bomba_60":{"nombre":"Granada de mortero de 60 mm","kg":1.7,"ocupa":2,"lugar":"morral"},"explosivo":{"nombre":"Carga de demolición","kg":0.57,"ocupa":1,"lugar":"morral"},"venda":{"nombre":"Venda de emergencia","kg":0.12,"ocupa":0.25,"lugar":"porta"},"botiquin":{"nombre":"Botiquín individual","kg":0.5,"ocupa":1,"lugar":"porta"},"bolsa_enfermero":{"nombre":"Bolsa de enfermero de combate","kg":6.0,"ocupa":8,"lugar":"morral"},"radio":{"nombre":"Radio de mochila","kg":5.4,"ocupa":8,"lugar":"morral"},"cantimplora":{"nombre":"Cantimplora llena (1 L)","kg":1.15,"ocupa":1,"lugar":"porta"},"agua":{"nombre":"Bolsa de agua (3 L)","kg":3.2,"ocupa":3,"lugar":"morral"},"racion":{"nombre":"Ración de campaña (un día)","kg":1.3,"ocupa":2,"lugar":"morral"},"machete":{"nombre":"Machete","kg":0.7,"ocupa":1,"lugar":"morral"},"cizalla":{"nombre":"Cortafríos (cercas)","kg":1.4,"ocupa":2,"lugar":"morral"},"hamaca":{"nombre":"Hamaca de campaña","kg":1.1,"ocupa":3,"lugar":"morral"},"toldillo":{"nombre":"Toldillo","kg":0.4,"ocupa":1,"lugar":"morral"},"plastico":{"nombre":"Plástico o carpa individual","kg":1.2,"ocupa":2,"lugar":"morral"},"olla":{"nombre":"Olla de rancho","kg":1.8,"ocupa":4,"lugar":"morral"},"pala":{"nombre":"Pala plegable","kg":1.1,"ocupa":2,"lugar":"morral"},"carpa_mando":{"nombre":"Carpa del puesto de mando","kg":9.0,"ocupa":12,"lugar":"morral"}},"portadores":{"arnes":{"nombre":"Arnés de portaproveedores","kg":1.5,"huecos":{"porta":14}},"chaleco_medio":{"nombre":"Chaleco portaplacas con bolsas","kg":9.5,"huecos":{"porta":9}},"chaleco_pesado":{"nombre":"Chaleco con placas y faldón","kg":13.5,"huecos":{"porta":10},"nota":"Masa de juego estimada para el conjunto con accesorios."},"chaleco_guerrillero":{"nombre":"Chaleco de lona","kg":1.0,"huecos":{"porta":8}},"morral_asalto":{"nombre":"Morral de asalto (35 L)","kg":1.6,"huecos":{"morral":14}},"equipo_campana":{"nombre":"Equipo de campaña (80 L)","kg":2.8,"huecos":{"morral":32}},"morral_guerrillero":{"nombre":"Morral de lona","kg":1.2,"huecos":{"morral":20}}},"armas":{"GA-23":3.4,"GA-21":3.0,"GA-22":3.3,"M4A1":2.88,"M16A4":3.4,"KR-47":3.6,"AM-60":10.0,"MGL":5.3,"Galatz":6.4,"Mortero-60":7.0},"siempre":{"kg":4.6,"que":"casco (1,4 kg), uniforme y botas (3,2 kg)"},"roles":{"comandante":{"nombre":"Comandante de escuadra","arma":"GA-23","portadores":["arnes","equipo_campana"],"lleva":{"proveedor_556":7,"granada_m67":2,"granada_humo":1,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"toldillo":1,"plastico":1,"machete":1}},"fusilero":{"nombre":"Fusilero","arma":"GA-23","portadores":["arnes","equipo_campana"],"lleva":{"proveedor_556":8,"granada_m67":2,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"toldillo":1,"plastico":1,"pala":1}},"puntero":{"nombre":"Puntero","arma":"GA-23","portadores":["arnes","morral_asalto"],"lleva":{"proveedor_556":8,"granada_m67":2,"venda":4,"cantimplora":2,"racion":1,"hamaca":1,"plastico":1,"machete":1,"cizalla":1}},"ametrallador":{"nombre":"Apuntador de ametralladora","arma":"AM-60","portadores":["arnes","equipo_campana"],"lleva":{"cinta_762":3,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"toldillo":1,"plastico":1}},"ayudante_ametrallador":{"nombre":"Ayudante de ametralladora","arma":"GA-23","portadores":["arnes","equipo_campana"],"lleva":{"proveedor_556":5,"cinta_762":3,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"plastico":1}},"amunicionador":{"nombre":"Amunicionador","arma":"GA-23","portadores":["arnes","equipo_campana"],"lleva":{"proveedor_556":5,"cinta_762":4,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"plastico":1,"olla":1}},"granadero":{"nombre":"Apuntador de MGL (granadero)","arma":"MGL","portadores":["arnes","equipo_campana"],"lleva":{"granada_40":12,"proveedor_556":2,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"toldillo":1,"plastico":1}},"tirador":{"nombre":"Tirador","arma":"Galatz","portadores":["arnes","morral_asalto"],"lleva":{"proveedor_762":6,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"plastico":1}},"enfermero":{"nombre":"Enfermero de combate","arma":"GA-23","portadores":["arnes","equipo_campana"],"lleva":{"proveedor_556":5,"bolsa_enfermero":1,"venda":12,"cantimplora":2,"racion":2,"hamaca":1,"plastico":1}},"radioperador":{"nombre":"Radio operador","arma":"GA-23","portadores":["arnes","equipo_campana"],"lleva":{"proveedor_556":5,"radio":1,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"plastico":1}},"explosivista":{"nombre":"Experto en explosivos","arma":"GA-23","portadores":["arnes","equipo_campana"],"lleva":{"proveedor_556":6,"explosivo":6,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"plastico":1,"pala":1}},"apuntador_mortero":{"nombre":"Apuntador de mortero de 60 mm","arma":"Mortero-60","portadores":["arnes","equipo_campana"],"lleva":{"bomba_60":4,"proveedor_556":2,"venda":4,"cantimplora":2,"racion":2,"hamaca":1,"plastico":1}},"guerrillero":{"nombre":"Guerrillero","arma":"KR-47","portadores":["chaleco_guerrillero","morral_guerrillero"],"lleva":{"proveedor_762":5,"granada_m67":1,"venda":2,"cantimplora":1,"racion":2,"hamaca":1,"toldillo":1,"plastico":1,"machete":1}},"guerrillero_rancho":{"nombre":"Guerrillero de rancha (cocina)","arma":"KR-47","portadores":["chaleco_guerrillero","morral_guerrillero"],"lleva":{"proveedor_762":4,"venda":2,"cantimplora":1,"racion":3,"hamaca":1,"plastico":1,"olla":1,"pala":1}}},"escuadras":{"ejercito":["comandante","puntero","radioperador","ametrallador","ayudante_ametrallador","granadero","enfermero","fusilero","fusilero","amunicionador"],"guerrilla":["guerrillero","guerrillero","guerrillero_rancho","guerrillero","guerrillero"]},"fuentes":{"roles":"referencia/pdf-02-formato-organizacion-peloton-entrenado: equipos de comando, ametralladora, base de fuego, MGL y mortero (comandante, puntero, seguridad, navegador, explosivos, inteligencia, apuntador y ayudante de ametralladora, amunicionadores, radio operador, apuntador de MGL, enfermero, fusileros, observador, apuntador de mortero)","armas":"estimado por la ficha pública de cada arma real de 2013 en Colombia: fusil de asalto de la familia Galil ACE (~3,4 kg), ametralladora M60E4 (~10 kg), lanzagranadas múltiple de 40 mm (~5,3 kg), Galil Galatz de 7,62 (~6,4 kg), mortero de 60 mm de comando (~7 kg). Todavía no se modelan todas","objetos":"estimado con fichas públicas: granada M67 0,4 kg; humo M18 0,54 kg; 40 mm M433 0,23 kg; bloque M112 0,57 kg; 7,62 OTAN 25,4 g por cartucho con eslabón; 5,56 12 g por cartucho más un proveedor de polímero de ~0,2 kg; radio de mochila tipo PRC-117 con batería ~5,4 kg; mortero de 60 mm, granada ~1,7 kg","huecos":"estimado: un hueco es una bolsa de proveedor; el arnés da 14 (8 proveedores, 2 cantimploras y 4 bolsas chicas); el morral de 35 L da 14 y el equipo de 80 L, 32"}},"conjuntos":{"Patrulla":["Sin chaleco","Arnés en H","2 dobles","Ligero","Gorra"],"Selva":["Sin chaleco","Arnés en H","4 dobles","Campamento","Sombrero"],"Medio":["Medio","Sin arnés","4 dobles","Ligero","Casco"],"Pesado":["Pesado","Arnés en H","4 dobles","Campamento","Casco"],"Descanso":["Sin chaleco","Sin arnés","Sin bolsas","Sin morral","Descubierta"]},"opciones":{"servicio":["Ejército","Patrullero","Carreteras","Jungla","COPES"],"complemento":["Sin distintivos extra","De servicio"],"l_chaleco":["Oliva","Pixelado","Verde","Grafito"],"l_arnes":["Oliva","Pixelado","Verde","Grafito"],"l_bolsas":["Oliva","Pixelado","Verde","Grafito"],"l_morral":["Oliva","Pixelado","Verde","Grafito"],"l_cabeza":["Pixelado","Verde","Grafito"],"dril":["Selva","Campaña","Anterior"],"chaleco":["Sin chaleco","Medio","Pesado"],"arnes":["Sin arnés","Arnés en H"],"bolsas":["Sin bolsas","2 dobles","4 dobles"],"morral":["Sin morral","Ligero","Campamento"],"cabeza":["Descubierta","Casco","Gorra","Sombrero"],"cara":["A","B","C"],"piel":["A","B","C"],"tono":["Original","Oscuro","Claro","Curtido"],"cabello":["Corto","Al ras","Castaño","Canoso"],"barba":["Afeitado","Sombra","Bigote","Barba","Candado"]},"patio":{"Descansocara":"Descansocara","Descansoentero":"Descansoentero","Descansoespalda":"Descansoespalda","dril0cuerpo":"dril0cuerpo","dril0manga":"dril0manga","dril0pantalon":"dril0pantalon","dril0pecho":"dril0pecho","dril1cuerpo":"dril1cuerpo","dril1manga":"dril1manga","dril1pantalon":"dril1pantalon","dril1pecho":"dril1pecho","dril2cuerpo":"dril2cuerpo","dril2manga":"dril2manga","dril2pantalon":"dril2pantalon","dril2pecho":"dril2pecho","fusil-68":"fusil-68","fusil1":"fusil1","fusil3":"fusil3","fusil38":"fusil38","fusil93":"fusil93","fusilg0":"fusilg0","fusilg1":"fusilg1","fusilg2":"fusilg2","fusilg3":"fusilg3","fusilg4":"fusilg4","fusilg5":"fusilg5","fusilpaso":"fusilpaso","fusiltrote":"fusiltrote","fusil_ojo":"fusil_ojo","fusil_rodilla":"fusil_rodilla","fusil_tiro":"fusil_tiro","Mediocara":"Mediocara","Medioentero":"Medioentero","Medioespalda":"Medioespalda","Patrullacara":"Patrullacara","Patrullaentero":"Patrullaentero","Patrullaespalda":"Patrullaespalda","Pesadocara":"Pesadocara","Pesadoentero":"Pesadoentero","Pesadoespalda":"Pesadoespalda","pistola-68":"pistola-68","pistola1":"pistola1","pistola3":"pistola3","pistola38":"pistola38","pistola93":"pistola93","pistolag0":"pistolag0","pistolag1":"pistolag1","pistolag2":"pistolag2","pistolag3":"pistolag3","pistolag4":"pistolag4","pistolag5":"pistolag5","pistolapaso":"pistolapaso","pistolatrote":"pistolatrote","pistola_ojo":"pistola_ojo","pistola_rodilla":"pistola_rodilla","pistola_tiro":"pistola_tiro","Selvacara":"Selvacara","Selvaentero":"Selvaentero","Selvaespalda":"Selvaespalda"},"driles":[],"sonido":"siete_armas","maniobras":[["menu_GA-23","frente_GA-23","encarado","ga_026","ga_046","ga_067","ga_076"],["menu_KR-47","frente_KR-47","kr_miras","kr_026","kr_046","kr_067","kr_076"],["menu_PC-9","frente_PC-9","pc_miras","pc_026","pc_046","pc_067","pc_076"],["menu_GA-21","frente_GA-21","ga21_miras","ga21_026","ga21_046","ga21_067","ga21_076"],["menu_GA-22","frente_GA-22","ga22_miras","ga22_026","ga22_046","ga22_067","ga22_076"],["menu_M4A1","frente_M4A1","m4_miras","m4_026","m4_046","m4_067","m4_076"],["menu_M16A4","frente_M16A4","m16_miras","m16_026","m16_046","m16_067","m16_076"]],"sistema":[["primera_izq","centro1","primera_der","tercera_izq","centro0","tercera_der"],["primera_izq_mira","encarado","primera_der_mira"],["fov70","fov100","fov120"],["frente_GA-23","depie_3","depie_11","encarado","encarado_3","encarado_11"],["frente_PC-9","pistola_1","pistola_3","pistola_11"]],"lance":[["perfil_23","perfil_47","perfil_54","perfil_56","perfil_59","perfil_fin"],["frente_23","frente_47","frente_54","frente_56","frente_59","frente_fin"],["tercera_23","tercera_47","tercera_54","tercera_56","tercera_59","tercera_fin"],["primera_23","primera_47","primera_54","primera_56","primera_59","primera_fin"]],"muestras":[["ga23","GA-23","Dotación","2.2","2.8","6"],["kr47","KR-47","Dotación","2.2","2.8","6"],["pc9","PC-9","Dotación","1.833","2.167","5"],["ak47","AK-47","Fusiles","2.2","2.8","6"],["al5","AL-5","Apoyo","4.2","4.833","8"],["fl62","FL-62","Fusiles","2.2","2.8","6"],["ft24","FT-24","Fusiles","2.933","4.6","4"],["ga21","GA-21","Dotación","2.2","2.8","6"],["ga22","GA-22","Dotación","2.2","2.8","6"],["gc08","GC-08","Fusiles","2.2","2.8","6"],["gc13","GC-13","Fusiles","2.2","2.8","6"],["gc18","GC-18 · fusil","Fusiles","2.2","2.8","6"],["gr72","GR-72","Fusiles","2.2","2.8","6"],["gt3","GT-3","Fusiles","2.2","2.8","6"],["igla","Igla","Lanzadores","—","4.0","4"],["m16a4","M16A4","Dotación","2.2","2.8","7"],["m4a1","M4A1","Dotación","2.2","2.8","7"],["m4c","M4 Commando","Fusiles","2.2","2.8","7"],["mc4","MC-4","Fusiles","2.2","2.8","7"],["mc4_mira","MC-4 · réflex","Fusiles","2.2","2.8","7"],["mc4_simple","MC-4 · sin accesorios","Fusiles","2.2","2.8","7"],["mr16","MR-16","Fusiles","2.2","2.8","7"],["pkm","PKM","Apoyo","4.2","4.833","8"],["rpg7","RPG-7","Lanzadores","—","3.333","3"],["rpk","RPK","Apoyo","2.2","2.8","6"],["sa7","SA-7","Lanzadores","—","4.0","5"],["am60","AM-60","Apoyo","—","—","—"]],"silueta":["compara0_ft24","compara1_ft24"],"muestraManos":{"corta":"corta","ga230ads":"ga230ads","ga230de":"ga230de","ga230iz":"ga230iz","ga230lateral":"ga230lateral","ga230yo":"ga230yo","ga231ads":"ga231ads","ga231de":"ga231de","ga231iz":"ga231iz","ga231lateral":"ga231lateral","ga231yo":"ga231yo","ga232ads":"ga232ads","ga232de":"ga232de","ga232iz":"ga232iz","ga232lateral":"ga232lateral","ga232yo":"ga232yo","ga233ads":"ga233ads","ga233de":"ga233de","ga233iz":"ga233iz","ga233lateral":"ga233lateral","ga233yo":"ga233yo","kr470de":"kr470de","kr470iz":"kr470iz","kr470lateral":"kr470lateral","kr471de":"kr471de","kr471iz":"kr471iz","kr471lateral":"kr471lateral","kr472de":"kr472de","kr472iz":"kr472iz","kr472lateral":"kr472lateral","kr473de":"kr473de","kr473iz":"kr473iz","kr473lateral":"kr473lateral"},"lonas":{"cubierta":"cubierta","dorso0":"dorso0","dorso1":"dorso1","dorso2":"dorso2","dorso3":"dorso3","lona0":"lona0","lona1":"lona1","lona2":"lona2","lona3":"lona3","mezcla":"mezcla","mixta":"mixta"},"muestraMovimiento":{},"servicios":{"partida1":"partida1","partida2":"partida2","partida3":"partida3","partida4":"partida4","costado1":"costado1","costado2":"costado2","costado3":"costado3","costado4":"costado4","frente1":"frente1","frente2":"frente2","frente3":"frente3","frente4":"frente4","dorso1":"pn147_dorso1","dorso2":"pn147_dorso2","dorso3":"pn147_dorso3","dorso4":"dorso4","cara1":"cara1","cara2":"cara2","cara3":"cara3","cara4":"cara4","completo1":"completo1","completo2":"completo2","completo3":"completo3","completo4":"completo4","simple1":"simple1","simple2":"simple2","simple3":"simple3","simple4":"simple4"},"cotejo":[]}, $=s=>document.getElementById(s),all=s=>[...document.querySelectorAll(s)],urls=new Map();
+const EXT={"Armeria_y_postura_hd": ".mp4", "Armeria_y_postura_portada": ".jpg", "Descansocara": ".jpg", "Descansoentero": ".jpg", "Descansoespalda": ".jpg", "Granada_y_humo_hd": ".mp4", "Granada_y_humo_portada": ".jpg", "Hombro_y_recarga_2": ".jpg", "Marcha_20dic_mem": ".mp4", "Marcha_20dic_portada": ".jpg", "Mediocara": ".jpg", "Medioentero": ".jpg", "Medioespalda": ".jpg", "Paso_en_dos_camaras_mem": ".mp4", "Paso_en_dos_camaras_portada": ".jpg", "Patrullacara": ".jpg", "Patrullaentero": ".jpg", "Patrullaespalda": ".jpg", "Personajes_20dic_mem": ".mp4", "Personajes_20dic_portada": ".jpg", "Pesadocara": ".jpg", "Pesadoentero": ".jpg", "Pesadoespalda": ".jpg", "Pixelado_02_2": ".jpg", "Pixelado_02_3": ".jpg", "Posturas_en_prueba_mem": ".mp4", "Posturas_en_prueba_portada": ".jpg", "Prendas_y_botas_3": ".jpg", "Recarga_y_mirada_mem": ".mp4", "Recarga_y_mirada_portada": ".jpg", "Rostros_03_4": ".jpg", "Rostros_03_5": ".jpg", "Rostros_03_6": ".jpg", "Rostros_03_7": ".jpg", "Rostros_03_8": ".jpg", "Rostros_03_9": ".jpg", "Rostros_y_equipo_hd": ".mp4", "Rostros_y_equipo_portada": ".jpg", "Selvacara": ".jpg", "Selvaentero": ".jpg", "Selvaespalda": ".jpg", "Siete_en_partida_hd": ".mp4", "Siete_en_partida_portada": ".jpg", "Vehiculos_22dic_1": ".jpg", "Vehiculos_22dic_2": ".jpg", "Vehiculos_22dic_3": ".jpg", "Vehiculos_22dic_4": ".jpg", "Vehiculos_22dic_5": ".jpg", "Vehiculos_22dic_6": ".jpg", "Vehiculos_22dic_7": ".jpg", "ak47": ".jpg", "al5": ".jpg", "am60": ".jpg", "base_0": ".png", "base_1080": ".png", "base_1121": ".png", "base_1170": ".png", "base_140": ".png", "base_1440": ".png", "base_1481": ".png", "base_1530": ".png", "base_16": ".png", "base_1800": ".png", "base_1841": ".png", "base_1890": ".png", "base_22": ".png", "base_360": ".png", "base_376": ".png", "base_382": ".png", "base_401": ".png", "base_41": ".png", "base_450": ".png", "base_500": ".png", "base_720": ".png", "base_736": ".png", "base_742": ".png", "base_761": ".png", "base_810": ".png", "base_860": ".png", "base_90": ".png", "cara1": ".jpg", "cara2": ".jpg", "cara3": ".jpg", "cara4": ".jpg", "centro0": ".jpg", "centro1": ".jpg", "compara0_ft24": ".jpg", "compara1_ft24": ".jpg", "completo1": ".jpg", "completo2": ".jpg", "completo3": ".jpg", "completo4": ".jpg", "corta": ".jpg", "costado1": ".jpg", "costado2": ".jpg", "costado3": ".jpg", "costado4": ".jpg", "cubierta": ".jpg", "depie_11": ".jpg", "depie_3": ".jpg", "dorso0": ".jpg", "dorso1": ".jpg", "dorso2": ".jpg", "dorso3": ".jpg", "dorso4": ".jpg", "dril0cuerpo": ".jpg", "dril0manga": ".jpg", "dril0pantalon": ".jpg", "dril0pecho": ".jpg", "dril1cuerpo": ".jpg", "dril1manga": ".jpg", "dril1pantalon": ".jpg", "dril1pecho": ".jpg", "dril2cuerpo": ".jpg", "dril2manga": ".jpg", "dril2pantalon": ".jpg", "dril2pecho": ".jpg", "encarado": ".jpg", "encarado_11": ".jpg", "encarado_3": ".jpg", "fl62": ".jpg", "fov100": ".jpg", "fov120": ".jpg", "fov70": ".jpg", "frente1": ".jpg", "frente2": ".jpg", "frente3": ".jpg", "frente4": ".jpg", "frente_23": ".jpg", "frente_47": ".jpg", "frente_54": ".jpg", "frente_56": ".jpg", "frente_59": ".jpg", "frente_GA-21": ".jpg", "frente_GA-22": ".jpg", "frente_GA-23": ".jpg", "frente_KR-47": ".jpg", "frente_M16A4": ".jpg", "frente_M4A1": ".jpg", "frente_PC-9": ".jpg", "frente_fin": ".jpg", "ft24": ".jpg", "fusil-68": ".jpg", "fusil1": ".jpg", "fusil3": ".jpg", "fusil38": ".jpg", "fusil93": ".jpg", "fusil_ojo": ".jpg", "fusil_rodilla": ".jpg", "fusil_tiro": ".jpg", "fusilg0": ".jpg", "fusilg1": ".jpg", "fusilg2": ".jpg", "fusilg3": ".jpg", "fusilg4": ".jpg", "fusilg5": ".jpg", "fusilpaso": ".jpg", "fusiltrote": ".jpg", "ga21": ".jpg", "ga21_026": ".jpg", "ga21_046": ".jpg", "ga21_067": ".jpg", "ga21_076": ".jpg", "ga21_miras": ".jpg", "ga22": ".jpg", "ga22_026": ".jpg", "ga22_046": ".jpg", "ga22_067": ".jpg", "ga22_076": ".jpg", "ga22_miras": ".jpg", "ga23": ".jpg", "ga230ads": ".jpg", "ga230de": ".jpg", "ga230iz": ".jpg", "ga230lateral": ".jpg", "ga230yo": ".jpg", "ga231ads": ".jpg", "ga231de": ".jpg", "ga231iz": ".jpg", "ga231lateral": ".jpg", "ga231yo": ".jpg", "ga232ads": ".jpg", "ga232de": ".jpg", "ga232iz": ".jpg", "ga232lateral": ".jpg", "ga232yo": ".jpg", "ga233ads": ".jpg", "ga233de": ".jpg", "ga233iz": ".jpg", "ga233lateral": ".jpg", "ga233yo": ".jpg", "ga_026": ".jpg", "ga_046": ".jpg", "ga_067": ".jpg", "ga_076": ".jpg", "gc08": ".jpg", "gc13": ".jpg", "gc18": ".jpg", "gr72": ".jpg", "gt3": ".jpg", "igla": ".jpg", "kr47": ".jpg", "kr470de": ".jpg", "kr470iz": ".jpg", "kr470lateral": ".jpg", "kr471de": ".jpg", "kr471iz": ".jpg", "kr471lateral": ".jpg", "kr472de": ".jpg", "kr472iz": ".jpg", "kr472lateral": ".jpg", "kr473de": ".jpg", "kr473iz": ".jpg", "kr473lateral": ".jpg", "kr_026": ".jpg", "kr_046": ".jpg", "kr_067": ".jpg", "kr_076": ".jpg", "kr_miras": ".jpg", "lona0": ".jpg", "lona1": ".jpg", "lona118_base_140": ".png", "lona118_base_16": ".png", "lona118_base_22": ".png", "lona118_base_376": ".png", "lona118_base_382": ".png", "lona118_base_500": ".png", "lona118_base_736": ".png", "lona118_base_742": ".png", "lona118_base_860": ".png", "lona118_quieto0_-14": ".png", "lona118_quieto0_346": ".png", "lona118_quieto0_706": ".png", "lona2": ".jpg", "lona3": ".jpg", "m16_026": ".jpg", "m16_046": ".jpg", "m16_067": ".jpg", "m16_076": ".jpg", "m16_miras": ".jpg", "m16a4": ".jpg", "m4_026": ".jpg", "m4_046": ".jpg", "m4_067": ".jpg", "m4_076": ".jpg", "m4_miras": ".jpg", "m4a1": ".jpg", "m4c": ".jpg", "mc4": ".jpg", "mc4_mira": ".jpg", "mc4_simple": ".jpg", "menu_GA-21": ".jpg", "menu_GA-22": ".jpg", "menu_GA-23": ".jpg", "menu_KR-47": ".jpg", "menu_M16A4": ".jpg", "menu_M4A1": ".jpg", "menu_PC-9": ".jpg", "mezcla": ".jpg", "mixta": ".jpg", "mr16": ".jpg", "partida1": ".jpg", "partida2": ".jpg", "partida3": ".jpg", "partida4": ".jpg", "pc9": ".jpg", "pc_026": ".jpg", "pc_046": ".jpg", "pc_067": ".jpg", "pc_076": ".jpg", "pc_miras": ".jpg", "perfil_23": ".jpg", "perfil_47": ".jpg", "perfil_54": ".jpg", "perfil_56": ".jpg", "perfil_59": ".jpg", "perfil_fin": ".jpg", "pistola-68": ".jpg", "pistola1": ".jpg", "pistola3": ".jpg", "pistola38": ".jpg", "pistola93": ".jpg", "pistola_1": ".jpg", "pistola_11": ".jpg", "pistola_3": ".jpg", "pistola_ojo": ".jpg", "pistola_rodilla": ".jpg", "pistola_tiro": ".jpg", "pistolag0": ".jpg", "pistolag1": ".jpg", "pistolag2": ".jpg", "pistolag3": ".jpg", "pistolag4": ".jpg", "pistolag5": ".jpg", "pistolapaso": ".jpg", "pistolatrote": ".jpg", "pkm": ".jpg", "pn147_dorso1": ".jpg", "pn147_dorso2": ".jpg", "pn147_dorso3": ".jpg", "primera_23": ".jpg", "primera_47": ".jpg", "primera_54": ".jpg", "primera_56": ".jpg", "primera_59": ".jpg", "primera_der": ".jpg", "primera_der_mira": ".jpg", "primera_fin": ".jpg", "primera_izq": ".jpg", "primera_izq_mira": ".jpg", "quieto0_-14": ".png", "quieto0_346": ".png", "quieto0_706": ".png", "rpg7": ".jpg", "rpk": ".jpg", "sa7": ".jpg", "siete_armas": ".mp3", "simple1": ".jpg", "simple2": ".jpg", "simple3": ".jpg", "simple4": ".jpg", "tercera_23": ".jpg", "tercera_47": ".jpg", "tercera_54": ".jpg", "tercera_56": ".jpg", "tercera_59": ".jpg", "tercera_der": ".jpg", "tercera_fin": ".jpg", "tercera_izq": ".jpg", "tiro_pie_hd": ".mp4", "tiro_pie_portada": ".jpg"};
+function path(id){return 'r/'+encodeURIComponent(id)+EXT[id]}
+const html=s=>String(s).replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t])),texto=(k,s)=>$(k).textContent=s;
+const fmt=t=>('0'+Math.floor(t/60)).slice(-2)+':'+('0'+Math.floor(t%60)).slice(-2)
+const pad=i=>(i+1).toString().padStart(2,'0')
+function crear(id,datos,fun,i=0){
+ let node=$(id)
+ node.innerHTML=datos.map((v,k)=>'<button aria-pressed="'+(i==k)+'">'+html(v)+'</button>').join('')
+ Array.from(node.children).forEach((e,j)=>e.onclick=()=>{for(let s of node.children)s.setAttribute('aria-pressed',s===e);fun(j)})
+}
+let indice=-1,cap=-1,repite=false;
+const mov=$('pelicula'),rapidez=[.25,.5,1,1.5];let speed=1
+crear('velocidad',['¼×','½×','1×','1,5×'],j=>{speed=rapidez[j];mov.playbackRate=speed},2)
+function tramo(){let a=D.videos[indice][5],t=mov.currentTime;let j=0;while(j+1<a.length&&t+.004>=a[j+1][0])j++;return j}
+function traza(){
+ if(indice<0)return
+ if(cap!==tramo()&&!repite){cap=tramo();all('#caps button').forEach((e,i)=>e.classList.toggle('active',i===cap))}
+ let fc=Math.floor(mov.currentTime*30+.01)%30
+ texto('instante',fmt(mov.currentTime)+' · '+String(fc).padStart(2,'0'))
+}
+function paso(){
+ if(repite&&!mov.paused&&cap>=0){
+  const m=D.videos[indice],hasta=m[5][cap+1]?.[0]??m[4]
+  if(mov.currentTime>=hasta-.025)mov.currentTime=m[5][cap][0]
+ }
+ traza();if(!mov.paused)requestAnimationFrame(paso)
+}
+function alternar(on){repite=on;$('repetir').setAttribute('aria-pressed',String(repite));texto('repetir',repite?'↻ Repitiendo capítulo':'↻ Repetir capítulo')}
+function play(){mov.play().catch(()=>{$('bigplay').hidden=false})}
+mov.onplay=()=>{$('bigplay').hidden=true;paso()}
+mov.onended=()=>{if(repite){mov.currentTime=D.videos[indice][5][cap][0];play()}else $('bigplay').hidden=false}
+mov.onseeked=traza;mov.onloadedmetadata=()=>{mov.playbackRate=speed;traza()};$('bigplay').onclick=play
+$('repetir').onclick=()=>{alternar(!repite);if(repite){mov.currentTime=D.videos[indice][5][cap][0];play()}}
+function cuadro(n){mov.pause();$('bigplay').hidden=true;alternar(false);mov.currentTime=Math.max(0,Math.min(mov.duration-.009,(Math.round(mov.currentTime*30)+n+.02)/30))}
+$('menos').onclick=()=>cuadro(-1);$('mas').onclick=()=>cuadro(1)
+function video(i,arranca=false){
+ if(indice===i){if(arranca)play();return}
+ if(indice>=0){
+  let anterior=D.videos[indice][2];mov.pause();mov.removeAttribute('src');mov.load()
+  URL.revokeObjectURL(urls.get(anterior));urls.delete(anterior)
+ }
+ cap=-1;indice=i
+ const [tit,sub,src,poster,dur,capitulos,ant,alto]=D.videos[i]
+ alternar(false);mov.poster=path(poster);mov.src=path(src);mov.playbackRate=speed
+ $('guardar').href=mov.src;$('guardar').download=tit+'.mp4'
+ $('bigplay').hidden=false
+ texto('nombre',tit);texto('contenido',sub);texto('duracion',fmt(dur));texto('vmeta',(ant?'ARCHIVO · CORTE ANTERIOR':'CÓNDOR  /  CAPTURA EN GODOT')+'   ·   '+alto+'p    /    30 fps')
+ $('caps').innerHTML=capitulos.map(([t,n])=>'<button class="entry"><span class="idx">'+fmt(t)+'</span>'+html(n)+'</button>').join('')
+ all('#caps button').forEach((e,j)=>e.onclick=()=>{cap=j;mov.currentTime=capitulos[j][0];all('#caps button').forEach(x=>x.classList.toggle('active',e===x));play()})
+ all('.film').forEach((e,k)=>e.classList.toggle('active',k===i));traza()
+ if(arranca)play()
+}
+function videos(){
+ if(!$('gal').children.length){
+ $('gal').innerHTML=D.videos.map(([t,s,k,p,d,c,a,h])=>'<button class="film"><div class="pic"><img alt="" src="'+path(p)+'"><span class="dur">'+fmt(d)+'</span></div><strong>'+html(t)+'</strong><span class="mini">'+(a?'Archivo':'En revisión')+' · '+h+'p</span></button>').join('')
+ all('.film').forEach((e,i)=>e.onclick=()=>{history.replaceState({},'','#videos/'+i);video(i,true);window.scrollTo(0,0)})
+ texto('nfilms',D.videos.length+' videos · '+fmt(D.videos.reduce((a,v)=>a+v[4],0)))
+ }}
+let lista=[],pos=0
+function zoom(reset=false){const grande=$('visor').classList.toggle('grande',!reset&&!$('visor').classList.contains('grande'));texto('doble',grande?'Ajustar':'Ampliar');requestAnimationFrame(()=>{let v=$('visor');v.scrollTop=(v.scrollHeight-v.clientHeight)/2;v.scrollLeft=(v.scrollWidth-v.clientWidth)/2})}
+function abrir(ls,i){
+ lista=ls;pos=(i+ls.length)%ls.length
+ const [src,label]=lista[pos];$('grande').src=path(src);$('grande').alt=label;texto('toma',label+'  ·  '+pad(pos)+' / '+ls.length)
+ if(!$('full').open)$('full').showModal();zoom(true)
+}
+$('back').onclick=()=>abrir(lista,pos-1);$('forth').onclick=()=>abrir(lista,pos+1);$('cerrar').onclick=()=>$('full').close();$('doble').onclick=$('visor').onclick=()=>zoom()
+function tiras(id,piezas,clase){
+ $(id).innerHTML=piezas.map(([src,lab,k])=>'<figure><button class="'+clase+'" aria-label="Ampliar '+html(lab)+'"><img loading="lazy" alt="'+html(lab)+'" src="'+path(src)+'"><span class="expand">⤢</span></button><figcaption class="caption"><b>'+html(lab)+'</b>'+(k?'<span class="k">'+html(k)+'</span>':'')+'</figcaption></figure>').join('')
+
+ all('#'+id+' button').forEach((e,i)=>e.onclick=()=>abrir(piezas,i))
+}
+let vista=0,cubierta=0
+const rnames=['A · Barba corta','B · Pelo rizado','C · Pelo corto']
+const titles=['01 · Rostros del jugador','02 · Equipo en movimiento','03 · Editor de perfil','04 · Variedad de rasgos','Ejército colombiano','ArmA 2 · Equipo','Retratos generados']
+const refs=D.refs.map((s,i)=>[s,titles[i]])
+function fotos(){
+ tiras('retratos',rnames.map((s,i)=>[D.fotos[(3*cubierta+i)*360+[0,41,90][vista]],s,['Frente','Tres cuartos','Perfil'][vista]]),'face')
+ if(!$('referencias').children.length)tiras('referencias',refs,'ref')
+}
+crear('ang',['Frente','Tres cuartos','Perfil'],i=>{vista=i;fotos()})
+crear('casco',['Sin casco','Con casco'],i=>{cubierta=i;fotos()})
+let traje=0,lado=0,compara=0
+function equipo(){
+ const p=D.pares[traje][lado]
+ $('dos').hidden=compara===1;$('uno').hidden=!compara
+ if(!compara)tiras('dos',p.map((src,i)=>[src,i?'Ahora':'Antes',i?'Lona oliva':'Patrón inicial']),'look')
+ else{$('nuevo').src=path(p[1]);$('corte').src=path(p[0])}
+ if(!$('eqrefs').children.length)tiras('eqrefs',[refs[4],refs[5],refs[1],refs[0]],'ref')
+}
+crear('equip',['Medio','Pesado','Selva'],i=>{traje=i;equipo()})
+crear('encuadre',['Frente','Espalda','Con fusil','A distancia'],i=>{lado=i;equipo()})
+crear('cuadros',['Dos tomas','Deslizar'],i=>{compara=i;equipo()})
+document.querySelector('#uno input').oninput=e=>$('uno').style.setProperty('--separa',e.target.value+'%')
+
+const decimal=x=>Number(x).toLocaleString('es-CO',{maximumFractionDigits:2}),masax=x=>decimal(x)+' kg',sel=x=>x.replaceAll('_',' ')
+const fichaEq=D.equipo
+function mostrarTraje(i){
+ const n=Object.keys(D.conjuntos)[i],p=D.conjuntos[n]
+ tiras('figConj',['cara','espalda','entero'].map((k,j)=>[D.patio[n+k],['Frente','Espalda','Cuerpo entero'][j],n]),'look')
+ $('prendas').innerHTML=p.map((s,i)=>'<span><small>'+['Protección','Soporte','Bolsas','Mochila','Cabeza'][i]+'</small>'+html(s)+'</span>').join('')
+}
+function verAcabados(i){
+ const fotos=i===2?[['mezcla','Equipo pesado'],['mixta','Patrulla'],['cubierta','Casco']]:[1,0,2,3].map(j=>[(i?'dorso':'lona')+j,['Campaña · Oliva','Todo pixelado','Todo verde','Todo grafito'][j]])
+ tiras('combinaciones',fotos.map(([k,t])=>[D.lonas[k],t,i===2?'Combinación libre':['Pecho','Espalda'][i]]),'look')
+}
+function mostrarTela(i){
+ tiras('driles',[0,1,2].map(n=>[D.patio['dril'+n+['pecho','manga','pantalon','cuerpo'][i]],D.opciones.dril[n],['Base nueva','Variante','Primer patrón'][n]]),'look')
+ if(!$('refdril').childElementCount)tiras('refdril',[[D.driles[1],'Referencia · Guerrera'],[D.driles[0],'Referencia · Pantalón'],refs[4],refs[5]],'ref')
+}
+function verRol(id){
+ const r=fichaEq.roles[id],equipo=fichaEq.portadores;
+ const piezas=[[r.arma,1,fichaEq.armas[r.arma],0],['Uniforme, casco y botas',1,fichaEq.siempre.kg,1],...r.portadores.map(p=>[equipo[p].nombre,1,equipo[p].kg,2]),...Object.entries(r.lleva).map(([s,c])=>[fichaEq.objetos[s].nombre,c,c*fichaEq.objetos[s].kg,3])]
+ const suma=piezas.reduce((v,l)=>v+l[2],0)
+ $('numerosCarga').innerHTML='<div class="kg">'+masax(suma)+'</div><small>Carga inicial · '+html(r.arma)+'</small>'
+ texto('baseCarga',r.portadores.map(t=>equipo[t].nombre).join(' · '))
+ $('barras').innerHTML=['Arma','Ropa','Arnés y morral','Contenido'].map((s,i)=>{const v=piezas.filter(x=>x[3]===i).reduce((a,x)=>a+x[2],0);return '<label><span>'+s+' <small>'+masax(v)+'</small></span><meter min="0" max="'+suma+'" value="'+v+'"></meter></label>'}).join('')
+ $('cargaActual').innerHTML='<thead><tr><th>Pieza</th><th>Unid.</th><th>Peso total</th></tr></thead><tbody>'+piezas.map(([n,c,v])=>'<tr><td>'+html(n)+'</td><td>'+c+'</td><td>'+masax(v)+'</td></tr>').join('')+'</tbody>'
+}
+function piezasEquipo(i){
+ const nms={servicio:'Uniforme',complemento:'Accesorios de servicio',l_chaleco:'Tela del chaleco',l_arnes:'Tela del arnés',l_bolsas:'Tela de las fundas',l_morral:'Tela del morral',l_cabeza:'Tela del tocado',dril:'Camuflado',chaleco:'Chaleco',arnes:'Arnés',bolsas:'Portaproveedores',morral:'Mochila',cabeza:'Cabeza',cara:'Geometría facial',piel:'Textura de piel',tono:'Tono',cabello:'Cabello',barba:'Vello facial'}
+ const sitios={porta:'Portaproveedores',morral:'Mochila',cinto:'Cinturón'}
+ let filas
+ if(i==0)filas=Object.entries(D.opciones).map(([k,arr])=>[nms[k]||sel(k),arr.length,arr.join(' · ')])
+ if(i==1)filas=Object.values(fichaEq.portadores).map(r=>[r.nombre,masax(r.kg),Object.entries(r.huecos).map(([n,c])=>(sitios[n]||n)+' · '+c+' espacios').join(' / ')])
+ if(i==2)filas=Object.values(fichaEq.objetos).map(r=>[r.nombre,masax(r.kg),sitios[r.lugar]+' · '+r.ocupa+(r.ocupa===1?' espacio':' espacios')])
+ if(i==3)filas=Object.entries(fichaEq.armas).map(([k,c])=>[k,masax(c),'Peso de inventario'])
+ $('metaEq').innerHTML=filas.map(([s,num,d])=>'<div><b>'+html(s)+'</b><i>'+num+'</i><small>'+html(d)+'</small></div>').join('')
+}
+const pnNombres=D.opciones.servicio.slice(1)
+const pnOrigen=[
+ ['policiacolombia/9734318376','Policía Nacional de Colombia · 2013','Agentes uniformados en motocicleta. El chaleco es una prenda independiente.'],
+ ['policiacolombia/11119665035','Policía Nacional de Colombia · 2013','Agente de tránsito junto a la motocicleta. Referencia de la chaqueta y el tocado.'],
+ ['ronald-duenas/4816018283','Ronald Dueñas · 2010','Referencia de casco con gafas elevadas y verde de campaña.'],
+ ['world_armies/7013155155','World Armies · 2012','Referencia de protección oscura, gafas y comunicaciones.']
+]
+const mostrarPN=i=>{
+ $('patrulla').classList.toggle('enVivo',i>4)
+ tiras('patrulla',pnNombres.map((t,j)=>[D.servicios[['frente','completo','dorso','cara','simple','partida','costado'][i]+(j+1)],t]),'look')
+}
+function cotejarPN(i){
+ let [pagina,autor,dato]=pnOrigen[i]
+ tiras('refpn',[[D.servicios['partida'+(i+1)],'Cóndor · '+pnNombres[i]], [D.cotejo[i],autor],refs[5]],'ref')
+ $('fuentePN').innerHTML=html(dato)+' Las insignias son aproximaciones. <a href="https://www.flickr.com/photos/'+pagina+'/" target="_blank" rel="noopener noreferrer">Foto original ↗</a>'
+}
+function equipamiento(){
+ if($('conj').childElementCount)return
+ crear('conj',Object.keys(D.conjuntos),mostrarTraje);mostrarTraje(0)
+ crear('verPN',['Pecho','Cuerpo','Espalda','Rostro','Base','En partida','Perfil'],mostrarPN);mostrarPN(0)
+ crear('refServicio',pnNombres,cotejarPN);cotejarPN(0)
+ $('irPN').onclick=()=>{if(location.hash==='#equipo/policia')$('uniformes').scrollIntoView({behavior:'instant'})}
+ crear('verLona',['Pecho','Espalda','Mezclas'],verAcabados);verAcabados(0)
+ crear('tela',['Pecho','Manga','Pantalón','A distancia'],mostrarTela);mostrarTela(0)
+ $('elegirRol').innerHTML=Object.entries(fichaEq.roles).map(([v,s])=>'<option value="'+v+'">'+html(s.nombre)+'</option>').join('')
+ $('elegirRol').value='fusilero';$('elegirRol').onchange=e=>verRol(e.target.value);verRol('fusilero')
+ crear('tipoEq',['Vestuario','Portadores','Objetos','Armas por rol'],piezasEquipo);piezasEquipo(0)
+}
+const nombresPie=['GA-23','KR-47','PC-9','GA-21','GA-22','M4A1','M16A4']
+const pistaPie=$('sonidoPie')
+let seleccionadoPie=-1
+function marcaPie(){
+ const i=Math.min(6,Math.floor(pistaPie.currentTime/2.08))
+ if(i===seleccionadoPie)return
+ seleccionadoPie=i
+ Array.from($('listaAudio').children).forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j)))
+ texto('nombreAudio',nombresPie[i]+'  ·  '+(i===2?'Semiautomática':i===6?'Semi y ráfaga de tres':'Semi y automático'))
+}
+crear('listaAudio',nombresPie,i=>{
+ $('selectorPorte').children[i]?.click()
+ pistaPie.currentTime=2.08*i+.004
+ marcaPie()
+ pistaPie.play().catch(()=>texto('nombreAudio','Pulsa reproducir'))
+})
+pistaPie.ontimeupdate=marcaPie
+marcaPie()
+let portada=0,grupoM=0
+const gruposM=['Todo','Dotación','Fusiles','Apoyo','Lanzadores']
+function modelos(){
+ const b=norm($('buscarArma').value.trim())
+ const filas=D.muestras.filter(([k,s,g])=>(!grupoM||g===gruposM[grupoM])&&norm(s+' '+k+' '+g).includes(b))
+ texto('nArmas',filas.length+' de '+D.muestras.length)
+ tiras('coleccion',filas.map(([k,s,g,t,v])=>[k,s,(t==='—'&&v==='—'?'Sin pista de recarga':(t==='—'?'':'Táctica '+decimal(t)+' s · ')+'Vacía '+decimal(v)+' s')]),'look')
+ if(!filas.length)texto('coleccion','Sin coincidencias en esta categoría.')
+ all('#coleccion figure').forEach((e,i)=>e.toggleAttribute('data-activo',filas[i][2]==='Dotación'))
+}
+function portar(i){
+ const mecanismo=['Manija lateral','Manija superior','Corredera','Manija lateral','Manija lateral','Retén','Retén'][i]
+ const names=['En el menú','Al hombro','Por la mira','Proveedor fuera','Colocación',mecanismo,i>=5?'Vuelta al agarre':'Desplazamiento']
+ tiras('disposicion',D.maniobras[i].map((k,j)=>[k,names[j],nombresPie[i]]),'look')
+}
+function posturaBase(i){
+ portada=i
+ const a=i?'pistola':'fusil'
+ tiras('anteriores',['1','3','_ojo','38','_rodilla','trote'].map((v,j)=>[D.patio[a+v],['Vista del jugador','Al frente','Mirando por la mira','Tres cuartos','De rodilla','Al trote'][j],i?'PC-9':'GA-23']),'look')
+ tiras('poses',['Al hombro · centro','Baja','Alta','Corta','Ladeada','Al pecho','Lista al frente'].map((s,j)=>[j?D.patio[a+'g'+(j%6)]:D.maniobras[i?2:0][1],s,'0'+(j+1)]),'look')
+}
+let modeloMano=0,anguloMano=0
+function verMano(){
+ const f=modeloMano?'kr47':'ga23',angulo=['iz','de','lateral'][anguloMano]
+ const liga=['Guardamanos','Extremo del guardamanos','C-clamp · Pulgar arriba','Proveedor'].map((s,i)=>[D.muestraManos[f+i+angulo],s,'0'+(i+1)])
+ if(!modeloMano&&anguloMano===0)liga.push([D.muestraManos.ga232yo,'C-clamp · Listo','1ª persona'],[D.muestraManos.ga232ads,'C-clamp · Mira libre','1ª persona'])
+ tiras('detallesMano',liga,'look')
+ texto('alcanceMano',modeloMano?'El KR-47 usa el apoyo en el proveedor como postura inicial. Se muestran las cuatro variantes en el banco de juego.':'En el GA-23 el pulgar gira al levantar la mira. La PC-9 conserva su propio apoyo a dos manos.')
+}
+function sistema(i){
+ const etiquetas=[['Izquierda','Centro','Derecha','Izquierda','Centro','Derecha'],['Izquierda','Centro','Derecha'],['70°','100°','120°'],['Reposo','Elevación','Regreso','Por la mira','Elevación','Regreso'],['Reposo','Salida','Elevación','Regreso']][i]
+ texto('avisoActual',['Mantén Q o E para asomarte. Suelta para volver al centro. Funciona de pie, agachado y al caminar. Al correr o trepar el cuerpo se centra.','Con el botón derecho pulsado también puedes asomarte sin soltar la mira.','RePág aumenta y AvPág reduce el campo de visión. Inicio restaura 100°. El brazo, la mano y el arma comparten la proyección.','Compara el GA-23 al hombro y por la mira. La culata retrocede, el cañón sube y ambas manos acompañan el movimiento.','PC-9 en primera persona. Pulsa una imagen y usa las flechas para recorrer el disparo.'][i])
+ tiras('serieActual',D.sistema[i].map((k,j)=>[k,etiquetas[j],i===0?(j<3?'Primera persona':'Tercera persona'):i===4?'PC-9':i===3&&j>=3?'GA-23 · Mira':'GA-23']),'look')
+}
+function verLance(i){
+ const pasos=['Preparación','Brazo atrás','Impulso','Salida de la mano','En vuelo','Regreso al arma']
+ tiras('lances',D.lance[i].map((k,j)=>[k,pasos[j],['Perfil · 76 %','Frente · 123 %','En marcha','Humo · De rodilla'][i]]),'look')
+}
+function armas(){
+ if($('selectorPorte').childElementCount)return
+ crear('visorActual',['Q y E','Con mira','Campo visual','Retroceso','Pistola'],sistema);sistema(0)
+ crear('lanceActual',['Perfil','Frente','En marcha','Humo'],verLance);verLance(0)
+ crear('tomamano',['GA-23','KR-47'],i=>{modeloMano=i;verMano()})
+ crear('apoyovista',['Pulgar','Palma','Cuerpo'],i=>{anguloMano=i;verMano()});verMano()
+ crear('selectorPorte',nombresPie,portar);portar(0)
+ crear('fichaPostura',['GA-23','PC-9'],posturaBase);posturaBase(0)
+ crear('grupoArmas',gruposM,i=>{grupoM=i;modelos()});modelos()
+ $('buscarArma').oninput=modelos
+ tiras('ruido',D.silueta.map((s,i)=>[s,i?'Resolución nativa':'Filtro temporal','FT-24']),'look')
+}
+let modo=0,filtro=0,archive=''
+const tabnames=['Acciones','Armas','Clips']
+const titulos=['Qué puedes hacer','Recargas por modelo','Clips del personaje']
+const titcols=[['Acción','Estado','En la partida'],['Modelo','Táctica (s)','Vacía (s)','Nodos de la vacía'],['Nombre de archivo','Duración (s)','Nodos en movimiento']]
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\-_.]/g,'')
+const est=['En uso','Parcial','Pendiente']
+function status(a){if(/^Pendiente/.test(a))return 2;if(/falta|pendiente|hay clip|hay gestos|en revisión|por probar|en prueba|sin probar/i.test(a))return 1;return 0}
+function tabla(){
+ const q=norm($('q').value),a=[D.acciones.map(([n,x])=>[n,est[status(x)],x]),D.armas,D.clips][modo]
+ const ds=a.filter(r=>norm(r.join(' ')).includes(q)&&(!filtro||modo||r[1]===est[filtro-1]))
+ $('estado').hidden=!!modo
+ texto('nota',[D.estado,'Las duraciones se leen de cada modelo. Varios comparten la misma curva de movimiento. La partida ajusta los tiempos y resuelve los brazos por separado. Una raya indica que falta ese clip.','Se cuenta el movimiento de huesos o piezas. Una pose fija sirve para apuntar o para el calibrado. Hay tres clips de recarga corporal heredados. El catálogo incluye material que aún no se usa.'][modo])
+ texto('cuantos',ds.length+' de '+a.length);texto('tab',titulos[modo])
+ $('resultados').innerHTML='<thead><tr>'+titcols[modo].map(s=>'<th>'+html(s)+'</th>').join('')+'</tr></thead><tbody>'+(ds.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i===1&&!modo?'<span class="tag '+['','warn','light'][est.indexOf(c)]+'">'+html(c)+'</span>':html(c))+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="4">Sin coincidencias. Cambia la búsqueda o el estado.</td></tr>')+'</tbody>'
+ if(archive)URL.revokeObjectURL(archive)
+ archive=URL.createObjectURL(new Blob(['\ufeff',[titcols[modo],...ds].map(r=>r.map(s=>'"'+s.replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));$('csv').href=archive;$('csv').download='Condor_'+tabnames[modo]+'.csv'
+}
+crear('criterio',tabnames,i=>{modo=i;$('q').value='';tabla()})
+crear('estado',['Todo',...est],i=>{filtro=i;tabla()});$('q').oninput=tabla
+$('cifras').innerHTML=[[D.clips.length,'Clips del personaje'],[D.clips.filter(r=>r[2]!=='Pose fija').length,'Con movimiento'],[D.armas.reduce((a,b)=>a+Number(b[1]!=='—')+Number(b[2]!=='—'),0),'Recargas de mecanismos'],[D.armas.length,'Modelos y variantes']].map(([n,s])=>'<div class="stat"><strong>'+n+'</strong>'+s+'</div>').join('')
+let book=0,page=0
+function verDoc(n,p=0){
+ book=n;page=p
+ const b=D.books[n],src=b[2][p]
+ if(!$('titulos').children.length){
+ $('titulos').innerHTML=D.books.map(([s,c],i)=>'<button class="entry"><span>'+pad(i)+' &nbsp; '+html(s)+'</span><small>'+html(c)+'</small></button>').join('')
+ $('selPdf').innerHTML=D.books.map(([s],i)=>'<option value="'+i+'">'+html(s)+'</option>').join('')
+ all('#titulos button').forEach((e,k)=>e.onclick=()=>verDoc(k))
+ $('selPdf').onchange=e=>verDoc(+e.target.value)
+ texto('totalp',D.books.length+' series · '+D.books.reduce((a,b)=>a+b[2].length,0)+' páginas')
+ }
+ history.replaceState({},'','#laminas/'+book+'/'+page)
+ $('selPdf').value=String(n)
+ all('#titulos button').forEach((e,k)=>e.classList.toggle('active',n===k))
+ texto('tit',b[0]);texto('pagina',pad(p)+' / '+b[2].length)
+ $('prev').disabled=!p;$('next').disabled=p+1===b[2].length
+ $('documento').innerHTML='<img src="'+path(src)+'" alt="'+html(b[0])+' · Página '+(p+1)+'">'
+ texto('explica',b[3]?'Archivo de desarrollo. Esta lámina muestra una etapa anterior.':'Comparación de la revisión actual. Usa las flechas del teclado para cambiar de página.')
+}
+$('prev').onclick=()=>verDoc(book,page-1);$('next').onclick=()=>verDoc(book,page+1)
+$('zoom').onclick=$('documento').onclick=()=>abrir(D.books[book][2].map(s=>[s,D.books[book][0]]),page)
+let seccion=''
+function inicia(){
+ let [s,k,p]=location.hash.slice(1).split('/')
+ if(s==='vehiculos'){const v=D.books.findIndex(b=>b[0]==='Vehículos');s='laminas';k=String(Math.max(v,0));p=p||'0'}   // atajo: la lámina de vehículos (Claude)
+ if(!['videos','rostros','equipo','armas','acciones','laminas'].includes(s))s='videos'
+ seccion=s;mov.pause();pistaPie.pause()
+ if(s==='armas'&&!pistaPie.src)pistaPie.src=path(D.sonido)
+ all('nav a').forEach(e=>{if(e.hash==='#'+s||(e.hash==='#vehiculos'&&s==='laminas'&&D.books[+k]&&D.books[+k][0]==='Vehículos'))e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')})
+ all('.view').forEach(e=>e.classList.toggle('live',e.id===s))
+ if(s==='videos'){videos();video(D.videos[+k]?+k:0)}
+ if(s==='rostros')fotos()
+ if(s==='equipo'){equipamiento();equipo()}
+ if(s==='armas')armas()
+ if(s==='acciones'){if(k==='1')$('criterio').children[1].click();else tabla()}
+ if(s==='laminas'){let i=D.books[+k]?+k:0;verDoc(i,D.books[i][2][+p]?+p:0)}
+ if(s==='equipo'&&k==='policia')requestAnimationFrame(()=>$('uniformes').scrollIntoView({behavior:'instant'}))
+ else window.scrollTo({top:0,behavior:'instant'})
+}
+texto('fec',D.fecha)
+window.addEventListener('hashchange',inicia)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT','VIDEO'].includes(e.target.tagName))return
+ if($('full').open){if(e.key==='ArrowLeft')$('back').click();if(e.key==='ArrowRight')$('forth').click();return}
+ if(seccion==='laminas'){if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()}
+ if(seccion==='videos'){if(e.key===',')cuadro(-1);if(e.key==='.')cuadro(1);if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();mov.paused?play():mov.pause()}}
+})
+inicia()
+</script></body></html>
+
